@@ -1,7 +1,5 @@
 import coverPos3d from '../assets/images/cover_pos_3d_1796890728076.jpg';
-import coverMoneyMgmt from '../assets/images/cover_money_mgmt_1796890729217.jpg';
 import coverMangaReader from '../assets/images/cover_manga_reader_1796890754710.jpg';
-import coverWorkTracker from '../assets/images/cover_work_tracker_1796890731448.jpg';
 import coverEwalletSystem from '../assets/images/cover_ewallet_system_1796890735166.jpg';
 import cover3dGameReact from '../assets/images/cover_3d_game_react_1796890729408.jpg';
 
@@ -85,9 +83,9 @@ export interface TimelineEntry {
 
 export const PROFILE = {
   fullName: 'Adnan Reno Kurniawan',
-  shortName: 'ADNAN RENO',
+  shortName: 'Ciarán',
   handle: 'nans30',
-  alias: 'Vancorsten',
+  alias: 'Ciarán',
   role: 'Front-End & Full-Stack Developer',
   headline: 'Interfaces, full-stack systems, and spatial web craft.',
   email: 'adnanreno412@gmail.com',
@@ -97,7 +95,7 @@ export const PROFILE = {
   aboutParagraphOne:
     'For over two years I have focused on front-end engineering and modern web architecture, moving steadily from foundational HTML, CSS, and PHP builds into typed full-stack applications backed by Supabase, Express, and real-time Laravel backends.',
   aboutParagraphTwo:
-    'Every repository on GitHub represents a concrete problem solved in public—from offline-first personal finance ledgers and 3D WebGL experiments to virtualized e-wallet interfaces and collaborative Figma design sprints.',
+    'Every repository on GitHub represents a concrete problem solved in public—from spatial 3D WebGL interfaces and Express API readers to virtualized Laravel e-wallet systems and collaborative Figma design sprints.',
 };
 
 export const CAPABILITIES: CapabilityPillar[] = [
@@ -162,36 +160,8 @@ export const PROJECTS: PortfolioProject[] = [
     coverImage: coverPos3d,
   },
   {
-    id: 'money-management',
-    index: '02',
-    title: 'Money Management Ledger',
-    subtitle: 'Offline-First Finance Tracker',
-    category: 'full-stack',
-    categoryLabel: 'Full-Stack',
-    year: '2026',
-    updatedAt: '2026-11-25',
-    sourceLabel: 'GitHub · nans30/managament_money',
-    tagline:
-      'Personal finance and cashflow ledger built with Next.js, Supabase, IndexedDB local persistence, and Zod schema validation.',
-    overview:
-      'Designed to keep daily expense and income tracking effortless even on flaky connections, this full-stack Next.js app pairs local IndexedDB storage with Supabase cloud persistence and strict Zod validation.',
-    role: 'Full-Stack Engineer',
-    highlights: [
-      'Dual-layer persistence combining IndexedDB (idb) for instant local writes with Supabase cloud sync.',
-      'End-to-end form and payload validation enforced through Zod schemas and TypeScript.',
-      'Clean ledger hierarchy with tabular figures for scanning budgets, balances, and categories.',
-    ],
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'IndexedDB', 'Zod'],
-    repoName: 'managament_money',
-    repoUrl: 'https://github.com/nans30/managament_money',
-    liveUrl: 'https://managament-money.vercel.app',
-    liveLabel: 'Open Live Demo',
-    featured: true,
-    coverImage: coverMoneyMgmt,
-  },
-  {
     id: 'manga-api',
-    index: '03',
+    index: '02',
     title: 'Ciaran Manga Reader',
     subtitle: 'Full-Stack Catalog & API Proxy',
     category: 'full-stack',
@@ -218,36 +188,8 @@ export const PROJECTS: PortfolioProject[] = [
     coverImage: coverMangaReader,
   },
   {
-    id: 'work-tracker',
-    index: '04',
-    title: 'Work & Activity Tracker',
-    subtitle: 'Analytics & AI Productivity Suite',
-    category: 'full-stack',
-    categoryLabel: 'Full-Stack',
-    year: '2026',
-    updatedAt: '2026-10-10',
-    sourceLabel: 'GitHub · nans30/work',
-    tagline:
-      'Work tracking workspace combining Supabase persistence, Recharts productivity visualizations, and Gemini AI summaries.',
-    overview:
-      'A focused work-logging platform engineered to visualize daily execution trends with Recharts, persist activity history in Supabase, and synthesize actionable reflections using the Google GenAI SDK.',
-    role: 'Full-Stack Developer',
-    highlights: [
-      'Interactive analytics dashboard built with Recharts and Tailwind CSS for clear trend inspection.',
-      'Real-time cloud persistence via Supabase paired with AI-assisted productivity workflows.',
-      'Live hosted web app ready for immediate evaluation on Vercel.',
-    ],
-    stack: ['React', 'TypeScript', 'Supabase', 'Recharts', 'Tailwind CSS', 'GenAI'],
-    repoName: 'work',
-    repoUrl: 'https://github.com/nans30/work',
-    liveUrl: 'https://tracking-nine-sage.vercel.app',
-    liveLabel: 'Open Live Demo',
-    featured: true,
-    coverImage: coverWorkTracker,
-  },
-  {
     id: 'e-wallet-platform',
-    index: '05',
+    index: '03',
     title: 'Real-Time E-Wallet System',
     subtitle: 'React Client & Laravel Backend',
     category: 'full-stack',
@@ -275,7 +217,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: '3d-game-react',
-    index: '06',
+    index: '04',
     title: '3D Physics Sandbox',
     subtitle: 'Browser WebGL Game Prototype',
     category: 'frontend-3d',
@@ -301,7 +243,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'react-webcourse',
-    index: '07',
+    index: '05',
     title: 'React Web Course Platform',
     subtitle: 'Online Course Storefront',
     category: 'frontend-3d',
@@ -334,7 +276,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'muslim-app',
-    index: '08',
+    index: '06',
     title: 'Muslim Companion App',
     subtitle: 'Cross-Platform Flutter Utility',
     category: 'mobile-backend',
@@ -365,7 +307,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'api-food',
-    index: '09',
+    index: '07',
     title: 'Food Explorer REST App',
     subtitle: 'Featured Portopolio Milestone',
     category: 'frontend-3d',
@@ -398,7 +340,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'ui-ux-competition',
-    index: '10',
+    index: '08',
     title: 'UI/UX Competition Concept',
     subtitle: '14-Day Collaborative Design Sprint',
     category: 'ui-ux',
@@ -430,7 +372,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'php-restaurant-dashboard',
-    index: '11',
+    index: '09',
     title: 'Restaurant Admin Dashboard',
     subtitle: '4-Table Relational PHP System',
     category: 'mobile-backend',
@@ -562,7 +504,7 @@ export const LEARNING_TIMELINE: TimelineEntry[] = [
     period: '2026',
     title: 'Typed Full-Stack, Real-Time & 3D Web',
     detail:
-      'Shipped production TypeScript apps on Vercel including POS Spatial Interface (Three.js), Money Management (Next.js + Supabase + IndexedDB), Ciaran Manga API, Work Tracker, and a real-time React + Laravel E-Wallet platform.',
+      'Shipped production TypeScript apps on Vercel including POS Spatial Interface (Three.js), Ciaran Manga Reader (Express API), 3D Physics Sandbox, and a real-time React + Laravel E-Wallet platform.',
   },
   {
     period: '2025',
@@ -574,6 +516,6 @@ export const LEARNING_TIMELINE: TimelineEntry[] = [
     period: '2023 – 2024',
     title: 'Foundations, REST APIs, PHP & UI/UX Sprints',
     detail:
-      'Launched my first portfolio (Vancorsten / portopolio), built REST API apps (Food Explorer), engineered 4-table PHP/MariaDB dashboards, and competed in collaborative 14-day Figma UI/UX sprints.',
+      'Launched my first portfolio (Ciarán), built REST API apps (Food Explorer), engineered 4-table PHP/MariaDB dashboards, and competed in collaborative 14-day Figma UI/UX sprints.',
   },
 ];
