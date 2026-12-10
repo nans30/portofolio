@@ -1,0 +1,99 @@
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { Navbar } from './components/Navbar';
+import { ProjectModal } from './components/ProjectModal';
+import { StackSection } from './components/StackSection';
+import { WorksSection } from './components/WorksSection';
+import {
+  PortfolioProject,
+  ProjectCategory,
+  PROJECTS,
+} from './data/portfolio';
+
+export default function App() {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === 'all') return PROJECTS;
+    return PROJECTS.filter((project) => project.category === activeCategory);
+  }, [activeCategory]);
+
+  const selectedIndex = useMemo(() => {
+    if (!selectedProjectId) return -1;
+    return filteredProjects.findIndex((p) => p.id === selectedProjectId);
+  }, [filteredProjects, selectedProjectId]);
+
+  const activeProject: PortfolioProject | null =
+    selectedIndex >= 0 ? filteredProjects[selectedIndex] : null;
+
+  const handleOpenProject = useCallback(
+    (project: PortfolioProject, triggerEl: HTMLElement | null) => {
+      lastTriggerRef.current = triggerEl;
+      setSelectedProjectId(project.id);
+    },
+    []
+  );
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProjectId(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const handlePrevious = useCallback(() => {
+    if (filteredProjects.length <= 1 || selectedIndex < 0) return;
+    const prevIdx =
+      (selectedIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    setSelectedProjectId(filteredProjects[prevIdx].id);
+  }, [filteredProjects, selectedIndex]);
+
+  const handleNext = useCallback(() => {
+    if (filteredProjects.length <= 1 || selectedIndex < 0) return;
+    const nextIdx = (selectedIndex + 1) % filteredProjects.length;
+    setSelectedProjectId(filteredProjects[nextIdx].id);
+  }, [filteredProjects, selectedIndex]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-paper text-ink">
+      <Navbar />
+
+      <main className="flex-1">
+        <HeroSection />
+
+        <WorksSection
+          projects={filteredProjects}
+          totalCount={PROJECTS.length}
+          activeCategory={activeCategory}
+          onSelectCategory={(cat) => {
+            setActiveCategory(cat);
+            setSelectedProjectId(null);
+          }}
+          onOpenProject={handleOpenProject}
+        />
+
+        <AboutSection />
+
+        <StackSection />
+
+        <ContactSection />
+      </main>
+
+      <Footer />
+
+      <ProjectModal
+        project={activeProject}
+        currentIndex={selectedIndex}
+        totalFiltered={filteredProjects.length}
+        onClose={handleCloseModal}
+        onPrevious={handlePrevious}
+        onNext={handleNext}
+      />
+    </div>
+  );
+}
