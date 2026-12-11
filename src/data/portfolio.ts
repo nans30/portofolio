@@ -1,15 +1,15 @@
-import coverRuralDataSys from '../assets/images/cover_rural_data_sys_1796996371665.jpg';
-import coverApparelPos from '../assets/images/cover_apparel_pos_1796996372812.jpg';
-import coverHospitalSimrs from '../assets/images/cover_hospital_simrs_1796996452018.jpg';
-import coverPos3d from '../assets/images/cover_caire_pos_3d_1796998680607.jpg';
-import coverMangaReader from '../assets/images/cover_manga_reader_1796890754710.jpg';
-import coverEwalletSystem from '../assets/images/cover_ewallet_system_1796890735166.jpg';
-import cover3dGameReact from '../assets/images/cover_3d_game_react_1796890729408.jpg';
-import coverNgodingCourse from '../assets/images/cover_ngoding_course_v2_1796998050345.jpg';
-import coverTrackshUiux from '../assets/images/cover_tracksh_uiux_1796997955373.jpg';
-import coverNotesStudio from '../assets/images/cover_notes_studio_1796998881208.jpg';
-import coverTeacherAttendance from '../assets/images/cover_teacher_attendance_1796999396125.jpg';
-import coverFoodExplorer from '../assets/images/cover_food_explorer_1796999772480.jpg';
+const coverRuralDataSys = '/images/cover-rural-data-sys.jpg';
+const coverApparelPos = '/images/cover-apparel-pos.jpg';
+const coverHospitalSimrs = '/images/cover-hospital-simrs.jpg';
+const coverPos3d = '/images/cover-caire-pos-3d.jpg';
+const coverMangaReader = '/images/cover-manga-reader.jpg';
+const coverEwalletSystem = '/images/cover-ewallet-system.jpg';
+const cover3dGameReact = '/images/cover-3d-game-react.jpg';
+const coverNgodingCourse = '/images/cover-ngoding-course.jpg';
+const coverTrackshUiux = '/images/cover-tracksh-uiux.jpg';
+const coverNotesStudio = '/images/cover-notes-studio.jpg';
+const coverTeacherAttendance = '/images/cover-teacher-attendance.jpg';
+const coverFoodExplorer = '/images/cover-food-explorer.jpg';
 
 export type ProjectCategory =
   | 'all'

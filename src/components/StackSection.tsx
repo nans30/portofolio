@@ -1,7 +1,8 @@
-import editorialStackLayers from '../assets/images/editorial_stack_layers_1796896972135.jpg';
-import editorialTimelineCraft from '../assets/images/editorial_timeline_craft_1796897037365.jpg';
 import { LEARNING_TIMELINE, STACK_DOMAINS } from '../data/portfolio';
 import { BrandIcon } from './BrandIcons';
+
+const editorialStackLayers = '/images/editorial-stack-layers.jpg';
+const editorialTimelineCraft = '/images/editorial-timeline-craft.jpg';
 
 export function StackSection() {
   return (
