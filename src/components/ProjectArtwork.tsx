@@ -1,13 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PortfolioProject } from '../data/portfolio';
 
 interface ProjectArtworkProps {
   project: PortfolioProject;
   className?: string;
+  fit?: 'cover' | 'contain';
 }
 
-export function ProjectArtwork({ project, className = '' }: ProjectArtworkProps) {
+export function ProjectArtwork({
+  project,
+  className = '',
+  fit = 'cover',
+}: ProjectArtworkProps) {
   const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [project.coverImage]);
 
   if (project.coverImage && !imgError) {
     return (
@@ -18,7 +27,11 @@ export function ProjectArtwork({ project, className = '' }: ProjectArtworkProps)
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className={`w-full h-full ${
+            fit === 'contain'
+              ? 'object-contain'
+              : 'object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]'
+          }`}
         />
       </div>
     );

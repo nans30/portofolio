@@ -1,11 +1,12 @@
 import coverRuralDataSys from '../assets/images/cover_rural_data_sys_1796996371665.jpg';
-import coverWarisanWangsa from '../assets/images/cover_warisan_wangsa_1796996373137.jpg';
 import coverApparelPos from '../assets/images/cover_apparel_pos_1796996372812.jpg';
 import coverHospitalSimrs from '../assets/images/cover_hospital_simrs_1796996452018.jpg';
 import coverPos3d from '../assets/images/cover_pos_3d_1796890728076.jpg';
 import coverMangaReader from '../assets/images/cover_manga_reader_1796890754710.jpg';
 import coverEwalletSystem from '../assets/images/cover_ewallet_system_1796890735166.jpg';
 import cover3dGameReact from '../assets/images/cover_3d_game_react_1796890729408.jpg';
+import coverNgodingCourse from '../assets/images/cover_ngoding_course_v2_1796998050345.jpg';
+import coverTrackshUiux from '../assets/images/cover_tracksh_uiux_1796997955373.jpg';
 
 export type ProjectCategory =
   | 'all'
@@ -191,7 +192,7 @@ export const PROJECTS: PortfolioProject[] = [
     confidential: true,
     impactNote: '100+ Farmers · Global Market',
     featured: true,
-    coverImage: coverWarisanWangsa,
+    coverImage: '/assets/aistudio/image_2614712b.png',
   },
   {
     id: 'apparel-store-pos',
@@ -383,6 +384,7 @@ export const PROJECTS: PortfolioProject[] = [
     liveUrl: 'https://react-webcourse.vercel.app',
     liveLabel: 'Open Live Demo',
     featured: false,
+    coverImage: coverNgodingCourse,
     graphic: {
       motif: 'course',
       surface: 'paper',
@@ -457,28 +459,29 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'ui-ux-competition',
     index: '12',
-    title: 'UI/UX Competition Concept',
-    subtitle: '14-Day Collaborative Design Sprint',
+    title: 'Tracksh UI/UX',
+    subtitle: 'Smart Waste Locator & Recycling App Prototype',
     category: 'ui-ux',
     categoryLabel: 'UI/UX & Archive',
     year: '2024',
     updatedAt: '2024-09-01',
     sourceLabel: 'Archive · Figma Prototype',
     tagline:
-      'Collaborative 3-person UI/UX competition application designed from research to high-fidelity clickable prototype in 14 days.',
+      'Collaborative 3-person UI/UX competition mobile app (Tracksh) mapping nearby recycling drop-off points from research to clickable prototype in 14 days.',
     overview:
-      'This team competition entry challenged three designers to map user journeys, establish a unified component library, and ship an end-to-end interactive Figma prototype within two weeks.',
+      'Tracksh is a team competition mobile UI/UX product designed by three collaborators in two weeks—combining live recycling drop-off mapping, capacity indicators, pickup officer access, and a unified Figma component system.',
     role: 'UI/UX Designer (3-Person Team)',
     highlights: [
-      'Completed full discovery, wireframing, visual system, and clickable flows in 14 days.',
-      'Co-authored reusable Figma components for rapid iteration across all team members.',
-      'Direct public Figma file available for full design inspection.',
+      'Completed full discovery, wireframing, visual system, and clickable mobile flows in 14 days.',
+      'Designed map-first waste drop-off discovery with distance, material type, and availability cards.',
+      'Co-authored reusable Figma components for rapid iteration with direct public prototype inspection.',
     ],
     stack: ['Figma', 'UI Design', 'UX Flows', 'Prototyping'],
     liveUrl:
       'https://www.figma.com/design/PTL9BevUSdQ0JAHbhqnJId/PROJECT-LOMBAAAA-(1)?node-id=40000340-5447&node-type=frame&t=j16rQWmhseVKCwZf-0',
     liveLabel: 'Inspect in Figma',
     featured: false,
+    coverImage: coverTrackshUiux,
     graphic: {
       motif: 'figma',
       surface: 'paper',

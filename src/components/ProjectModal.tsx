@@ -67,11 +67,11 @@ export function ProjectModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-5xl max-h-[92vh] bg-paper text-ink border-2 border-ink flex flex-col overflow-hidden"
+        className="relative w-full max-w-6xl max-h-[92vh] bg-paper text-ink border-2 border-ink flex flex-col overflow-hidden"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top Modal Bar */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 bg-cerulean border-b-2 border-ink shrink-0">
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 bg-cerulean border-b-2 border-ink shrink-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-ink tabular-nums">
             <span className="font-bold">
               {String(currentIndex + 1).padStart(2, '0')} /{' '}
@@ -97,47 +97,53 @@ export function ProjectModal({
 
         {/* Scrollable Content */}
         <div className="overflow-y-auto flex-1">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Visual Showcase Pane */}
-            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-ink bg-ink">
-              <div className="aspect-[4/3] lg:h-full lg:min-h-[420px] w-full">
-                <ProjectArtwork project={project} />
+          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-full">
+            {/* Visual Showcase Pane — Uncropped 4:3 Gallery Plate */}
+            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-ink bg-ink p-5 sm:p-7 flex flex-col justify-center gap-3">
+              <div className="aspect-[4/3] w-full border border-paper/15 overflow-hidden bg-ink">
+                <ProjectArtwork project={project} fit="contain" />
+              </div>
+              <div className="flex items-center justify-between gap-4 text-[11px] font-mono text-paper/60 tabular-nums">
+                <span className="truncate">
+                  {project.index} · {project.subtitle}
+                </span>
+                <span className="shrink-0">{project.year}</span>
               </div>
             </div>
 
             {/* Case Study Details */}
-            <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="space-y-5">
+            <div className="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div className="space-y-4">
                 <div>
                   <p className="text-xs font-mono text-ink/65">
                     {project.categoryLabel} · {project.year} · {project.role}
                   </p>
                   <h2
                     id="project-modal-title"
-                    className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight leading-[1.05]"
+                    className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.08]"
                   >
                     {project.title}
                   </h2>
-                  <p className="mt-1.5 font-display text-base font-medium text-ink/70">
+                  <p className="mt-1 font-display text-sm sm:text-base font-medium text-ink/70">
                     {project.subtitle}
                   </p>
                   {project.impactNote && (
-                    <p className="mt-2 font-mono text-xs font-semibold text-amber">
+                    <p className="mt-1.5 font-mono text-xs font-semibold text-amber">
                       {project.impactNote}
                     </p>
                   )}
                 </div>
 
-                <p className="text-[15px] leading-relaxed text-ink/85">
+                <p className="text-sm sm:text-[15px] leading-relaxed text-ink/85">
                   {project.overview}
                 </p>
 
                 {/* Architectural Highlights */}
-                <div className="pt-4 border-t border-ink/20">
+                <div className="pt-3.5 border-t border-ink/20">
                   <h3 className="font-mono text-xs font-semibold text-ink/70">
                     Key Engineering Highlights
                   </h3>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink/85">
+                  <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-ink/85">
                     {project.highlights.map((item, idx) => (
                       <li key={item} className="flex items-start gap-3">
                         <span className="font-mono text-xs font-semibold text-amber tabular-nums pt-0.5 shrink-0">
@@ -150,18 +156,18 @@ export function ProjectModal({
                 </div>
 
                 {/* Unboxed Stack List */}
-                <div className="pt-4 border-t border-ink/20">
+                <div className="pt-3.5 border-t border-ink/20">
                   <h3 className="font-mono text-xs font-semibold text-ink/70">
                     Technology Stack
                   </h3>
-                  <p className="mt-2 font-mono text-xs sm:text-sm text-ink leading-relaxed">
+                  <p className="mt-1.5 font-mono text-xs sm:text-sm text-ink leading-relaxed">
                     {project.stack.join(' / ')}
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons / NDA Confidentiality Notice */}
-              <div className="pt-5 border-t border-ink flex flex-wrap items-center gap-3">
+              <div className="pt-4 border-t border-ink flex flex-wrap items-center gap-3">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
