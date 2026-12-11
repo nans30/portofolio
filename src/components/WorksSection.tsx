@@ -127,7 +127,7 @@ export function WorksSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSelectCategory(filter.id)}
-                  className={`px-4 min-h-[44px] py-2 text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`px-3 sm:px-4 min-h-[44px] py-2 text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper font-semibold'
                       : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper/85 dark:border-paper/25 dark:hover:bg-[#1B2228]'
@@ -256,12 +256,12 @@ export function WorksSection({
                   {String(totalFilteredCount).padStart(2, '0')}
                 </p>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => handleGoToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     <span>Previous</span>
@@ -294,7 +294,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

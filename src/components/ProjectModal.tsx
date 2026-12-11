@@ -71,7 +71,7 @@ export function ProjectModal({
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top Modal Bar */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3 bg-cerulean dark:bg-[#141A1F] border-b-2 border-ink dark:border-paper/20 shrink-0">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-7 py-3 bg-cerulean dark:bg-[#141A1F] border-b-2 border-ink dark:border-paper/20 shrink-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-ink dark:text-paper/90 tabular-nums">
             <span className="font-bold dark:text-paper">
               {String(currentIndex + 1).padStart(2, '0')} /{' '}
@@ -219,7 +219,7 @@ export function ProjectModal({
         </div>
 
         {/* Bottom Prev / Next Bar */}
-        <div className="px-5 sm:px-7 py-2.5 bg-muted dark:bg-[#0B0D0F] border-t-2 border-ink dark:border-paper/20 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-4 sm:px-7 py-2.5 bg-muted dark:bg-[#0B0D0F] border-t-2 border-ink dark:border-paper/20 flex items-center justify-between gap-3 shrink-0">
           <button
             type="button"
             onClick={onPrevious}
@@ -227,7 +227,9 @@ export function ProjectModal({
             className="inline-flex items-center gap-2 min-h-[44px] text-xs sm:text-sm font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Previous Project</span>
+            <span>
+              Previous<span className="hidden sm:inline"> Project</span>
+            </span>
           </button>
 
           <span className="hidden sm:inline text-xs font-mono text-ink/75 dark:text-paper/75">
@@ -240,7 +242,9 @@ export function ProjectModal({
             disabled={totalFiltered <= 1}
             className="inline-flex items-center gap-2 min-h-[44px] text-xs sm:text-sm font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
-            <span>Next Project</span>
+            <span>
+              Next<span className="hidden sm:inline"> Project</span>
+            </span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>

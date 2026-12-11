@@ -1,7 +1,12 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import { InteractiveGlobeCanvas } from './InteractiveGlobeCanvas';
+
+const LazyInteractiveGlobeCanvas = lazy(() =>
+  import('./InteractiveGlobeCanvas').then((mod) => ({
+    default: mod.InteractiveGlobeCanvas,
+  }))
+);
 
 interface FormErrors {
   name?: string;
@@ -46,6 +51,33 @@ function formatUtcPlus7Clock(date: Date): string {
   return `${hh}:${mm}:${ss} UTC+7`;
 }
 
+function UtcClock() {
+  const [clock, setClock] = useState(() => formatUtcPlus7Clock(new Date()));
+
+  useEffect(() => {
+    const tick = () => {
+      if (!document.hidden) {
+        setClock(formatUtcPlus7Clock(new Date()));
+      }
+    };
+    const id = window.setInterval(tick, 1000);
+    const onVisibility = () => {
+      if (!document.hidden) tick();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  return (
+    <p className="font-mono text-xs tabular-nums text-ink/75 dark:text-paper/75">
+      {clock}
+    </p>
+  );
+}
+
 export function ContactSection() {
   const [topic, setTopic] = useState<InquiryTopic>('project');
   const [name, setName] = useState('');
@@ -54,16 +86,8 @@ export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [clock, setClock] = useState(() => formatUtcPlus7Clock(new Date()));
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setClock(formatUtcPlus7Clock(new Date()));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const activeTopic = TOPICS.find((t) => t.id === topic) ?? TOPICS[0];
 
@@ -127,14 +151,12 @@ export function ContactSection() {
         {/* Top Interactive Split: Minimalist Inquiry Form + Draggable 3D Globe */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Direct Copy & Minimal Underline Form */}
-          <div className="lg:col-span-7 bg-paper dark:bg-[#0D1114] border-2 border-ink dark:border-paper/25 p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-paper dark:bg-[#0D1114] border-2 border-ink dark:border-paper/25 p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-ink/15 dark:border-paper/15">
               <p className="font-mono text-xs text-ink/75 dark:text-cerulean">
                 (Contact · Remote Worldwide)
               </p>
-              <p className="font-mono text-xs tabular-nums text-ink/75 dark:text-paper/75">
-                {clock}
-              </p>
+              <UtcClock />
             </div>
 
             <div className="mt-6">
@@ -315,11 +337,24 @@ export function ContactSection() {
 
           {/* Right Column: Interactive Draggable 3D Dotted Globe + Direct Channels */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <InteractiveGlobeCanvas />
+            <Suspense
+              fallback={
+                <div
+                  className="border-2 border-ink dark:border-paper/20 bg-paper dark:bg-[#0D1114] h-[396px] sm:h-[436px] flex items-center justify-center"
+                  aria-label="Loading interactive world globe"
+                >
+                  <span className="font-mono text-xs text-ink/60 dark:text-paper/60">
+                    Loading globe...
+                  </span>
+                </div>
+              }
+            >
+              <LazyInteractiveGlobeCanvas />
+            </Suspense>
 
             <div className="border-2 border-ink dark:border-paper/20 bg-paper/95 dark:bg-[#0D1114] divide-y divide-ink/15 dark:divide-paper/15">
-              <div className="px-5 py-4 flex items-center justify-between gap-4">
-                <div className="min-w-0">
+              <div className="px-4 sm:px-5 py-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0 flex-1">
                   <p className="font-mono text-[11px] text-ink/75 dark:text-paper/75">
                     Direct Email
                   </p>
@@ -349,8 +384,8 @@ export function ContactSection() {
                 </button>
               </div>
 
-              <div className="px-5 py-4 flex items-center justify-between gap-4">
-                <div className="min-w-0">
+              <div className="px-4 sm:px-5 py-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0 flex-1">
                   <p className="font-mono text-[11px] text-ink/75 dark:text-paper/75">
                     GitHub Repositories
                   </p>
@@ -373,21 +408,21 @@ export function ContactSection() {
         </div>
 
         {/* Monumental Editorial Statement Strip (inspired by bold typographic closing banner) */}
-        <div className="mt-10 border-2 border-ink dark:border-paper/25 bg-ink text-paper px-6 sm:px-10 py-10 sm:py-12">
+        <div className="mt-10 border-2 border-ink dark:border-paper/25 bg-ink text-paper px-5 sm:px-10 py-9 sm:py-12">
           <div className="flex flex-col items-center text-center">
-            <h3 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.95] text-paper uppercase">
+            <h3 className="font-display text-3xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.95] text-paper uppercase">
               Let&apos;s Work Together.
             </h3>
 
             <button
               type="button"
               onClick={handleFocusForm}
-              className="mt-8 w-full max-w-2xl group flex items-center gap-4 text-xs sm:text-sm font-mono text-paper/80 hover:text-cerulean transition-colors"
+              className="mt-7 sm:mt-8 w-full max-w-2xl min-h-[44px] group flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-x-4 gap-y-2 text-xs sm:text-sm font-mono text-paper/80 hover:text-cerulean transition-colors"
             >
               <span className="whitespace-nowrap shrink-0">
                 Have a project in mind?
               </span>
-              <span className="flex-1 h-[1.5px] bg-paper/35 group-hover:bg-cerulean transition-colors relative overflow-hidden">
+              <span className="hidden sm:block flex-1 h-[1.5px] bg-paper/35 group-hover:bg-cerulean transition-colors relative overflow-hidden">
                 <span className="absolute inset-y-0 left-0 w-1/3 bg-cerulean -translate-x-full group-hover:translate-x-[300%] transition-transform duration-700 ease-out" />
               </span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-paper group-hover:text-cerulean whitespace-nowrap shrink-0">

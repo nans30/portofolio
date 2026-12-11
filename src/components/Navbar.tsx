@@ -49,41 +49,92 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Deterministic scroll-spy that works reliably across tall sections and resets cleanly in Hero
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let rafId = 0;
 
-    if (elements.length === 0) return;
+    const computeActiveSection = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const viewportH = window.innerHeight;
+      const docH = document.documentElement.scrollHeight;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+      // Clear active pill when near the Hero top
+      if (scrollY < 140) {
+        setActiveSection('');
+        return;
+      }
+
+      // Snap to Contact when scrolled to the bottom of the page
+      if (scrollY + viewportH >= docH - 64) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const probeY = viewportH * 0.32;
+      let current = '';
+
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          current = link.id;
         }
-      },
-      { rootMargin: '-28% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveSection(current);
+    };
+
+    const scheduleCheck = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(computeActiveSection);
+      }
+    };
+
+    computeActiveSection();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, []);
+
+  // Close mobile menu when resizing into desktop breakpoint
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   const isDark = theme === 'dark';
+  const activeSectionLabel =
+    NAV_LINKS.find((l) => l.id === activeSection)?.label ?? PROFILE.shortName;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 pointer-events-none pt-3.5 sm:pt-5 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3">
+    <header className="fixed top-0 inset-x-0 z-40 pointer-events-none pt-3 sm:pt-4 lg:pt-5 px-3 sm:px-6 lg:px-8">
+      {/* Tap-outside backdrop for mobile menu */}
+      {mobileOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-0 pointer-events-auto md:hidden bg-ink/25 dark:bg-black/45"
+        />
+      )}
+
+      <div className="relative z-10 max-w-[1440px] mx-auto flex items-center justify-between gap-3">
         {/* Left floating liquid-glass capsule: monogram emblem only */}
         <a
           href="#top"
           aria-label={`${PROFILE.shortName} - Back to top`}
           title={PROFILE.shortName}
-          className="liquid-glass liquid-glass-interactive pointer-events-auto hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper hover:scale-[1.04] active:scale-[0.97] shrink-0"
+          className="liquid-glass pointer-events-auto hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper hover:scale-[1.06] active:scale-[0.97] shrink-0"
         >
           <span className="relative z-10 w-8 h-8 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
             <BrandEmblem />
@@ -94,7 +145,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <div className="liquid-glass pointer-events-auto hidden md:flex items-center rounded-full px-2 py-1.5">
           <nav
             aria-label="Primary navigation"
-            className="relative z-10 flex items-center gap-1 lg:gap-1.5 text-[13.5px] font-medium text-ink/85 dark:text-paper/80"
+            className="relative z-10 flex items-center gap-1 lg:gap-1.5 text-[13.5px] font-medium text-ink dark:text-paper"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -105,8 +156,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   aria-current={isActive ? 'location' : undefined}
                   className={`whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full transition-colors duration-150 ${
                     isActive
-                      ? 'bg-ink/[0.09] dark:bg-paper/[0.15] text-ink dark:text-paper font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
-                      : 'hover:bg-ink/[0.05] dark:hover:bg-paper/[0.08] hover:text-ink dark:hover:text-paper'
+                      ? 'bg-ink text-paper dark:bg-paper dark:text-ink font-semibold'
+                      : 'text-ink/85 dark:text-paper/85 hover:bg-ink/12 hover:text-ink dark:hover:bg-paper/16 dark:hover:text-paper'
                   }`}
                 >
                   {link.label}
@@ -115,16 +166,16 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             })}
             <span
               aria-hidden="true"
-              className="mx-1 h-4 w-px bg-ink/15 dark:bg-paper/20 shrink-0"
+              className="mx-1 h-4 w-px bg-ink/20 dark:bg-paper/20 shrink-0"
             />
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full hover:bg-ink/[0.05] dark:hover:bg-paper/[0.08] hover:text-ink dark:hover:text-paper transition-colors duration-150"
+              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-ink/85 dark:text-paper/85 hover:bg-ink/12 hover:text-ink dark:hover:bg-paper/16 dark:hover:text-paper transition-colors duration-150"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
             </a>
           </nav>
         </div>
@@ -156,24 +207,27 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
 
         {/* Mobile floating liquid-glass bar */}
-        <div className="liquid-glass pointer-events-auto md:hidden w-full flex items-center justify-between gap-2 rounded-full p-1.5">
+        <div className="liquid-glass pointer-events-auto md:hidden w-full flex items-center justify-between gap-2 rounded-full pl-1.5 pr-1.5 py-1.5">
           <a
             href="#top"
             aria-label={`${PROFILE.shortName} - Back to top`}
-            className="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full"
+            className="relative z-10 inline-flex items-center gap-2.5 min-h-[44px] pr-2 rounded-full min-w-0"
             onClick={() => setMobileOpen(false)}
           >
             <span className="w-9 h-9 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
               <BrandEmblem />
             </span>
+            <span className="font-mono text-xs font-semibold text-ink dark:text-paper truncate">
+              {activeSectionLabel}
+            </span>
           </a>
 
-          <div className="relative z-10 flex items-center gap-1.5">
+          <div className="relative z-10 flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 dark:border-paper/20 bg-paper/45 dark:bg-paper/[0.06] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 dark:border-paper/20 bg-paper/55 dark:bg-paper/[0.08] text-ink dark:text-paper active:scale-[0.96] transition-colors"
             >
               {isDark ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
@@ -188,7 +242,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink transition-colors"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink active:scale-[0.96] transition-colors"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -200,9 +254,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="liquid-glass liquid-glass-sheet pointer-events-auto md:hidden mt-2.5 rounded-3xl p-5"
+          className="liquid-glass liquid-glass-sheet relative z-10 pointer-events-auto md:hidden mt-2.5 rounded-3xl p-4"
         >
-          <nav aria-label="Mobile navigation" className="relative z-10 flex flex-col gap-1.5">
+          <nav aria-label="Mobile navigation" className="relative z-10 flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -211,35 +265,40 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`font-display text-lg font-semibold text-ink dark:text-paper min-h-[44px] py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
+                  className={`font-display text-base font-semibold min-h-[44px] py-2 px-3.5 rounded-2xl flex items-center justify-between transition-colors ${
                     isActive
-                      ? 'bg-ink/[0.08] dark:bg-paper/[0.14]'
-                      : 'hover:bg-ink/[0.05] dark:hover:bg-paper/[0.08]'
+                      ? 'bg-ink text-paper dark:bg-paper dark:text-ink'
+                      : 'text-ink dark:text-paper hover:bg-ink/10 dark:hover:bg-paper/12'
                   }`}
                 >
                   <span>{link.label}</span>
+                  {isActive && (
+                    <span className="font-mono text-[11px] opacity-80">Current</span>
+                  )}
                 </a>
               );
             })}
 
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-ink dark:bg-paper text-paper dark:text-ink px-4 min-h-[44px] text-xs font-semibold"
-            >
-              <span>Get in touch</span>
-            </a>
+            <div className="mt-2.5 pt-2.5 border-t border-ink/15 dark:border-paper/15 grid grid-cols-2 gap-2">
+              <a
+                href="#contact"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center rounded-full bg-ink dark:bg-paper text-paper dark:text-ink px-3 min-h-[44px] text-xs font-semibold whitespace-nowrap"
+              >
+                <span>Get in touch</span>
+              </a>
 
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 dark:border-paper/20 px-4 min-h-[44px] text-xs font-medium text-ink dark:text-paper"
-            >
-              <span>GitHub (@{PROFILE.handle})</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/25 dark:border-paper/25 px-3 min-h-[44px] text-xs font-semibold text-ink dark:text-paper whitespace-nowrap"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </nav>
         </div>
       )}

@@ -282,6 +282,9 @@ export function InteractiveGlobeCanvas() {
 
   const [dragging, setDragging] = useState(false);
   const [activeHub, setActiveHub] = useState<HubNode['id']>('utc7');
+  const activeHubRef = useRef<HubNode['id']>(activeHub);
+  activeHubRef.current = activeHub;
+
   const [paused, setPaused] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -290,7 +293,7 @@ export function InteractiveGlobeCanvas() {
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 
-  const [darkMode, setDarkMode] = useState(() =>
+  const darkModeRef = useRef<boolean>(
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
       : false
@@ -298,7 +301,7 @@ export function InteractiveGlobeCanvas() {
 
   useEffect(() => {
     const syncTheme = () => {
-      setDarkMode(document.documentElement.classList.contains('dark'));
+      darkModeRef.current = document.documentElement.classList.contains('dark');
     };
     const observer = new MutationObserver(syncTheme);
     observer.observe(document.documentElement, {
@@ -316,15 +319,18 @@ export function InteractiveGlobeCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const earth = buildEarthGeometry();
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
+    let earth: EarthGeometry | null = null;
     let rafId = 0;
     let resizeRafId = 0;
     let width = 0;
     let height = 0;
+    let isVisible = false;
+    let isTabHidden = document.hidden;
+    let loopRunning = false;
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -350,7 +356,10 @@ export function InteractiveGlobeCanvas() {
     ro.observe(container);
 
     const draw = () => {
-      if (width === 0 || height === 0) return;
+      if (width === 0 || height === 0 || !earth) return;
+
+      const darkMode = darkModeRef.current;
+      const currentActiveHub = activeHubRef.current;
 
       const cx = width / 2;
       const cy = height / 2;
@@ -387,7 +396,7 @@ export function InteractiveGlobeCanvas() {
       ctx.fill();
       ctx.restore();
 
-      // 3D matte lit sphere surface (alabaster in Light Mode, matte charcoal in Dark Mode)
+      // 3D matte lit sphere surface
       const sphereGrad = ctx.createRadialGradient(
         cx - radius * 0.34,
         cy - radius * 0.34,
@@ -426,7 +435,7 @@ export function InteractiveGlobeCanvas() {
       const cosX = Math.cos(rotX);
       const sinX = Math.sin(rotX);
 
-      // 1. Subtle 3D graticule grid (latitude / longitude)
+      // 1. Subtle 3D graticule grid
       ctx.lineWidth = 0.7;
       ctx.strokeStyle = darkMode
         ? 'rgba(255, 255, 255, 0.07)'
@@ -462,7 +471,7 @@ export function InteractiveGlobeCanvas() {
         ctx.stroke();
       }
 
-      // 2. Subtle hairline Natural Earth coastlines for sharp continent silhouettes
+      // 2. Subtle hairline Natural Earth coastlines
       ctx.lineWidth = 0.65;
       ctx.strokeStyle = darkMode
         ? 'rgba(255, 255, 255, 0.16)'
@@ -506,11 +515,10 @@ export function InteractiveGlobeCanvas() {
         ctx.stroke();
       }
 
-      // 3. High-density Natural Earth micro-dot matrix (~6,400 real land dots)
+      // 3. Natural Earth micro-dot matrix
       const { count, xs, ys, zs, isCoast } = earth.dots;
       const baseDotR = Math.max(0.75, radius * 0.0082);
 
-      // Bucketed fill styles by depth & coastal edge for fast batched rendering
       const bucketsDark = [
         'rgba(180, 214, 228, 0.22)',
         'rgba(210, 232, 240, 0.48)',
@@ -525,7 +533,6 @@ export function InteractiveGlobeCanvas() {
       ];
       const palette = darkMode ? bucketsDark : bucketsLight;
 
-      // Batch paths per shade bucket to avoid thousands of fillStyle switches
       const bucketPaths: Path2D[] = [
         new Path2D(),
         new Path2D(),
@@ -562,12 +569,12 @@ export function InteractiveGlobeCanvas() {
         ctx.fill(bucketPaths[b]);
       }
 
-      // 4. Clean hairline geodesic arcs between remote collaboration regions (no neon pulses)
+      // 4. Clean hairline geodesic arcs
       const originVec = latLonToVec3(HUBS[0].lat, HUBS[0].lon);
 
       for (let h = 1; h < HUBS.length; h++) {
         const targetVec = latLonToVec3(HUBS[h].lat, HUBS[h].lon);
-        const steps = 36;
+        const steps = 32;
         ctx.beginPath();
         let started = false;
 
@@ -612,7 +619,7 @@ export function InteractiveGlobeCanvas() {
         ctx.setLineDash([]);
       }
 
-      // Inner spherical limb vignette for tactile 3D volume
+      // Inner spherical limb vignette
       const innerLimb = ctx.createRadialGradient(
         cx - radius * 0.22,
         cy - radius * 0.22,
@@ -642,7 +649,7 @@ export function InteractiveGlobeCanvas() {
         : 'rgba(10, 10, 10, 0.2)';
       ctx.stroke();
 
-      // 5. Render restrained architectural pins + crisp callout tag (no pulsing rings)
+      // 5. Render architectural pins + callout tag
       for (let h = 0; h < HUBS.length; h++) {
         const hub = HUBS[h];
         const v = latLonToVec3(hub.lat, hub.lon);
@@ -651,7 +658,7 @@ export function InteractiveGlobeCanvas() {
 
         const px = cx + p.x * radius;
         const py = cy + p.y * radius;
-        const isSelected = hub.id === activeHub;
+        const isSelected = hub.id === currentActiveHub;
 
         ctx.beginPath();
         ctx.arc(px, py, hub.primary || isSelected ? 4.2 : 3, 0, Math.PI * 2);
@@ -661,7 +668,6 @@ export function InteractiveGlobeCanvas() {
         ctx.strokeStyle = darkMode ? '#0A0A0A' : '#FFFFFF';
         ctx.stroke();
 
-        // Clean architectural label for primary or selected hub
         if ((hub.primary || isSelected) && p.z > 0.24) {
           const tagText = hub.tagLabel;
           ctx.font = '600 10px "JetBrains Mono", monospace';
@@ -696,9 +702,13 @@ export function InteractiveGlobeCanvas() {
     };
 
     const tick = () => {
+      if (!isVisible || isTabHidden) {
+        loopRunning = false;
+        return;
+      }
+
       if (!dragRef.current.active) {
         if (targetRotRef.current) {
-          // Smooth shortest-angle spring interpolation to selected region
           let dy = targetRotRef.current.y - rotRef.current.y;
           while (dy > Math.PI) dy -= Math.PI * 2;
           while (dy < -Math.PI) dy += Math.PI * 2;
@@ -724,14 +734,45 @@ export function InteractiveGlobeCanvas() {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (loopRunning || !isVisible || isTabHidden) return;
+      if (!earth) {
+        earth = buildEarthGeometry();
+      }
+      loopRunning = true;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      loopRunning = false;
+      window.cancelAnimationFrame(rafId);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { rootMargin: '240px 0px' }
+    );
+    io.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabHidden = document.hidden;
+      if (isTabHidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
       window.cancelAnimationFrame(resizeRafId);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       ro.disconnect();
     };
-  }, [darkMode, activeHub]);
+  }, []);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);

@@ -30,11 +30,11 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 lg:pt-28 lg:pb-16">
         {/* Top editorial ledger row */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-ink dark:border-paper/20 text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-6 border-b border-ink dark:border-paper/20 text-xs font-mono">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-semibold dark:text-cerulean">{PROFILE.role}</span>
             <span aria-hidden="true">·</span>
-            <span className="dark:text-paper/80">Laravel · UI/UX · Modern Frontend</span>
+            <span className="dark:text-paper/80">UI/UX · Frontend</span>
           </div>
           <div className="flex items-center gap-x-2 tabular-nums dark:text-paper/75">
             <span>GitHub: @{PROFILE.handle}</span>
@@ -51,7 +51,7 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
                 (Portfolio · {PROFILE.handle})
               </p>
 
-              <h1 className="font-display text-5xl sm:text-6xl xl:text-[4.5rem] font-bold leading-[0.96] tracking-[-0.035em] text-ink dark:text-paper">
+              <h1 className="font-display text-[2.5rem] sm:text-6xl xl:text-[4.5rem] font-bold leading-[0.96] tracking-[-0.035em] text-ink dark:text-paper">
                 {PROFILE.fullName}
               </h1>
 

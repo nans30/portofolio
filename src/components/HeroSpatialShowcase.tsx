@@ -408,6 +408,7 @@ export function HeroSpatialShowcase({
       const width = Math.max(240, Math.floor(rect.width));
       const height = Math.max(220, Math.floor(rect.height));
       camera.aspect = width / height;
+      camera.position.z = width < 400 ? 9.3 : width < 560 ? 8.3 : 7.6;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     };
@@ -418,6 +419,9 @@ export function HeroSpatialShowcase({
 
     // Interactive pointer tilt & drag-to-inspect
     let disposed = false;
+    let isVisible = true;
+    let isTabHidden = document.hidden;
+    let loopRunning = false;
     let isDragging = false;
     let dragDistance = 0;
     let lastX = 0;
@@ -488,7 +492,10 @@ export function HeroSpatialShowcase({
     let currentRootY = -0.12;
 
     function afterDraw(cb: () => void) {
-      if (disposed) return;
+      if (disposed || !isVisible || isTabHidden) {
+        loopRunning = false;
+        return;
+      }
       const gl = renderer.getContext();
       if (
         typeof WebGL2RenderingContext !== 'undefined' &&
@@ -497,8 +504,9 @@ export function HeroSpatialShowcase({
         const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
         gl.flush();
         const poll = () => {
-          if (disposed) {
+          if (disposed || !isVisible || isTabHidden) {
             if (sync) gl.deleteSync(sync);
+            loopRunning = false;
             return;
           }
           const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
@@ -516,7 +524,10 @@ export function HeroSpatialShowcase({
     }
 
     const tick = () => {
-      if (disposed) return;
+      if (disposed || !isVisible || isTabHidden) {
+        loopRunning = false;
+        return;
+      }
       const now = performance.now();
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -525,7 +536,6 @@ export function HeroSpatialShowcase({
         elapsed += dt;
       }
 
-      // Gently spring drag offset back toward neutral presentation when released
       if (!isDragging) {
         dragOffsetX = THREE.MathUtils.damp(dragOffsetX, 0, 3.2, dt);
         dragOffsetY = THREE.MathUtils.damp(dragOffsetY, 0, 3.2, dt);
@@ -576,12 +586,43 @@ export function HeroSpatialShowcase({
       }
     };
 
-    tick();
+    const startLoop = () => {
+      if (disposed || loopRunning || !isVisible || isTabHidden) return;
+      loopRunning = true;
+      lastTime = performance.now();
+      tick();
+    };
+
+    const stopLoop = () => {
+      loopRunning = false;
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(mountEl);
+
+    const onVisibilityChange = () => {
+      isTabHidden = document.hidden;
+      if (isTabHidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    startLoop();
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(frameId);
-      window.clearTimeout(frameId);
+      stopLoop();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       resizeObserver.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);

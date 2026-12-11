@@ -128,12 +128,12 @@ function sampleRamp(
 function renderMotionFilter(
   canvas: HTMLCanvasElement,
   source: HTMLImageElement | null,
+  size: number,
   crop?: PortraitCrop
 ) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const size = 560;
   canvas.width = size;
   canvas.height = size;
   ctx.imageSmoothingEnabled = true;
@@ -231,12 +231,12 @@ function renderMotionFilter(
 function renderRisoFilter(
   canvas: HTMLCanvasElement,
   source: HTMLImageElement | null,
+  size: number,
   crop?: PortraitCrop
 ) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const size = 560;
   canvas.width = size;
   canvas.height = size;
   ctx.imageSmoothingEnabled = true;
@@ -344,12 +344,12 @@ const THERMAL_RAMP: Array<[number, number, number, number]> = [
 function renderThermalFilter(
   canvas: HTMLCanvasElement,
   source: HTMLImageElement | null,
+  size: number,
   crop?: PortraitCrop
 ) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const size = 560;
   canvas.width = size;
   canvas.height = size;
   ctx.imageSmoothingEnabled = true;
@@ -440,12 +440,12 @@ const XRAY_RAMP: Array<[number, number, number, number]> = [
 function renderXrayFilter(
   canvas: HTMLCanvasElement,
   source: HTMLImageElement | null,
+  size: number,
   crop?: PortraitCrop
 ) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const size = 560;
   canvas.width = size;
   canvas.height = size;
   ctx.imageSmoothingEnabled = true;
@@ -515,10 +515,17 @@ export function PixelPortraitCanvas({
   alt,
   defaultCrop,
 }: PixelPortraitCanvasProps) {
+  const containerRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const loadedImageRef = useRef<{
+    src: string;
+    img: HTMLImageElement | null;
+  } | null>(null);
+  const filterCacheRef = useRef<Map<string, HTMLCanvasElement>>(new Map());
   const [filter, setFilter] = useState<PortraitFilter>('motion');
   const [isDragging, setIsDragging] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
   const [customSrc, setCustomSrc] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     try {
@@ -531,41 +538,105 @@ export function PixelPortraitCanvas({
   const activeSrc = customSrc || defaultSrc;
   const activeCrop = customSrc ? undefined : defaultCrop;
 
+  // Defer initial heavy filter pixel computation until portrait approaches viewport
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el || shouldRender) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldRender(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '320px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldRender]);
+
+  // Clear cached bitmaps when source photo changes
+  useEffect(() => {
+    filterCacheRef.current.clear();
+  }, [activeSrc]);
+
+  useEffect(() => {
+    if (!shouldRender) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const renderSize =
+      typeof window !== 'undefined' && window.innerWidth < 640 ? 440 : 520;
+    const cacheKey = `${activeSrc}::${filter}::${renderSize}`;
+
+    const paintFromCache = (cached: HTMLCanvasElement) => {
+      canvas.width = cached.width;
+      canvas.height = cached.height;
+      const ctx = canvas.getContext('2d');
+      ctx?.drawImage(cached, 0, 0);
+    };
+
+    const existing = filterCacheRef.current.get(cacheKey);
+    if (existing) {
+      paintFromCache(existing);
+      return;
+    }
+
     let cancelled = false;
+
+    const renderAndCache = (loaded: HTMLImageElement | null) => {
+      if (cancelled) return;
+      const offscreen = document.createElement('canvas');
+      if (filter === 'motion') {
+        renderMotionFilter(offscreen, loaded, renderSize, activeCrop);
+      } else if (filter === 'riso') {
+        renderRisoFilter(offscreen, loaded, renderSize, activeCrop);
+      } else if (filter === 'thermal') {
+        renderThermalFilter(offscreen, loaded, renderSize, activeCrop);
+      } else {
+        renderXrayFilter(offscreen, loaded, renderSize, activeCrop);
+      }
+      filterCacheRef.current.set(cacheKey, offscreen);
+      paintFromCache(offscreen);
+    };
+
+    // Reuse already-loaded HTMLImageElement when switching filters on the same photo
+    if (loadedImageRef.current?.src === activeSrc) {
+      try {
+        renderAndCache(loadedImageRef.current.img);
+      } catch {
+        renderAndCache(null);
+      }
+      return;
+    }
+
     const img = new Image();
     if (/^https?:\/\//i.test(activeSrc)) {
       img.crossOrigin = 'anonymous';
       img.referrerPolicy = 'no-referrer';
     }
 
-    const render = (loaded: HTMLImageElement | null) => {
-      if (filter === 'motion') {
-        renderMotionFilter(canvas, loaded, activeCrop);
-      } else if (filter === 'riso') {
-        renderRisoFilter(canvas, loaded, activeCrop);
-      } else if (filter === 'thermal') {
-        renderThermalFilter(canvas, loaded, activeCrop);
-      } else {
-        renderXrayFilter(canvas, loaded, activeCrop);
-      }
-    };
-
     img.onload = () => {
       if (cancelled) return;
+      loadedImageRef.current = { src: activeSrc, img };
       try {
-        render(img);
+        renderAndCache(img);
       } catch {
-        render(null);
+        renderAndCache(null);
       }
     };
 
     img.onerror = () => {
       if (cancelled) return;
-      render(null);
+      loadedImageRef.current = { src: activeSrc, img: null };
+      renderAndCache(null);
     };
 
     img.src = activeSrc;
@@ -573,7 +644,7 @@ export function PixelPortraitCanvas({
     return () => {
       cancelled = true;
     };
-  }, [activeSrc, filter, activeCrop]);
+  }, [activeSrc, filter, activeCrop, shouldRender]);
 
   const handlePhotoFile = (file: File | undefined) => {
     if (!file || !file.type.startsWith('image/')) return;
@@ -627,7 +698,10 @@ export function PixelPortraitCanvas({
   };
 
   return (
-    <figure className="border-2 border-ink dark:border-paper/25 bg-ink overflow-hidden">
+    <figure
+      ref={containerRef}
+      className="border-2 border-ink dark:border-paper/25 bg-ink overflow-hidden"
+    >
       <div
         onDragOver={(e) => {
           e.preventDefault();
