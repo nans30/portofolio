@@ -1,4 +1,5 @@
-import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
 import {
   CATEGORY_FILTERS,
   PortfolioProject,
@@ -8,23 +9,58 @@ import { ProjectArtwork } from './ProjectArtwork';
 
 interface WorksSectionProps {
   projects: PortfolioProject[];
+  totalFilteredCount: number;
   totalCount: number;
+  currentPage: number;
+  totalPages: number;
+  pageStartIndex: number;
   activeCategory: ProjectCategory;
   onSelectCategory: (category: ProjectCategory) => void;
+  onPageChange: (page: number) => void;
   onOpenProject: (project: PortfolioProject, triggerEl: HTMLElement | null) => void;
 }
 
 export function WorksSection({
   projects,
+  totalFilteredCount,
   totalCount,
+  currentPage,
+  totalPages,
+  pageStartIndex,
   activeCategory,
   onSelectCategory,
+  onPageChange,
   onOpenProject,
 }: WorksSectionProps) {
-  const isAllView = activeCategory === 'all';
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  const handleGoToPage = (nextPage: number) => {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === currentPage) return;
+    onPageChange(nextPage);
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const rangeStart = totalFilteredCount === 0 ? 0 : pageStartIndex + 1;
+  const rangeEnd = pageStartIndex + projects.length;
+
+  const getCardLayout = (idx: number, count: number) => {
+    if (count === 5) {
+      return idx < 2
+        ? { colClass: 'md:col-span-1 lg:col-span-6', isWide: true }
+        : { colClass: 'md:col-span-1 lg:col-span-4', isWide: false };
+    }
+    if (count === 4 || count === 2 || count === 1) {
+      return { colClass: 'md:col-span-1 lg:col-span-6', isWide: true };
+    }
+    return { colClass: 'md:col-span-1 lg:col-span-4', isWide: false };
+  };
 
   return (
-    <section id="work" className="bg-paper text-ink border-b-2 border-ink">
+    <section
+      id="work"
+      ref={sectionRef}
+      className="bg-paper text-ink border-b-2 border-ink"
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-ink items-end">
@@ -32,7 +68,7 @@ export function WorksSection({
             <div className="flex items-center justify-between gap-2">
               <p className="font-mono text-xs text-ink/75">(Selected Works)</p>
               <p className="font-mono text-xs tabular-nums text-ink/65">
-                {projects.length} / {totalCount}
+                {totalFilteredCount} / {totalCount}
               </p>
             </div>
 
@@ -62,18 +98,18 @@ export function WorksSection({
 
           <div className="lg:col-span-8">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.05]">
-              Shipped GitHub repositories and featured archive.
+              Production systems, GitHub builds, and featured archive.
             </h2>
             <p className="mt-4 text-base text-ink/75 max-w-[62ch]">
-              Merging recent TypeScript, React, Next.js, Three.js, and Laravel
-              builds from <span className="font-mono text-sm">nans30</span> with
-              foundational UI/UX and API milestones from my original portfolio.
-              Select any work to inspect architecture details and live links.
+              Spanning confidential Laravel &amp; PostgreSQL production software
+              (GovTech, HealthTech SIMRS, retail POS, export platforms) alongside
+              open-source React, TypeScript, and 3D WebGL repositories. Select any
+              work to inspect full architecture highlights.
             </p>
           </div>
         </div>
 
-        {/* Category Filter Controls (Functional Buttons) */}
+        {/* Category Filter Controls */}
         <div
           role="tablist"
           aria-label="Filter projects by category"
@@ -102,7 +138,9 @@ export function WorksSection({
           </div>
 
           <p className="text-xs font-mono text-ink/65 tabular-nums">
-            Click any card for full case study
+            Showing {String(rangeStart).padStart(2, '0')}–
+            {String(rangeEnd).padStart(2, '0')} of{' '}
+            {String(totalFilteredCount).padStart(2, '0')} works
           </p>
         </div>
 
@@ -122,87 +160,151 @@ export function WorksSection({
             </button>
           </div>
         ) : (
-          /* Asymmetric Editorial Bento Grid */
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7">
-            {projects.map((project, idx) => {
-              const isHeroSlot = isAllView && idx < 2;
-              const colClass = isHeroSlot
-                ? 'md:col-span-1 lg:col-span-6'
-                : 'md:col-span-1 lg:col-span-4';
+          <>
+            {/* Balanced Editorial Bento Grid */}
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7">
+              {projects.map((project, idx) => {
+                const { colClass, isWide } = getCardLayout(idx, projects.length);
 
-              return (
-                <article
-                  key={project.id}
-                  className={`${colClass} group border border-ink bg-paper flex flex-col transition-colors duration-150 hover:bg-muted/45`}
-                >
-                  <button
-                    type="button"
-                    onClick={(e) => onOpenProject(project, e.currentTarget)}
-                    className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-amber"
+                return (
+                  <article
+                    key={project.id}
+                    className={`${colClass} group border border-ink bg-paper flex flex-col transition-colors duration-150 hover:bg-muted/45`}
                   >
-                    {/* 4:3 Media Frame */}
-                    <div
-                      className={`w-full border-b border-ink overflow-hidden ${
-                        isHeroSlot ? 'aspect-[16/10]' : 'aspect-[4/3]'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={(e) => onOpenProject(project, e.currentTarget)}
+                      className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-amber"
                     >
-                      <ProjectArtwork project={project} />
-                    </div>
+                      {/* Media Frame */}
+                      <div
+                        className={`w-full border-b border-ink overflow-hidden ${
+                          isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
+                        }`}
+                      >
+                        <ProjectArtwork project={project} />
+                      </div>
 
-                    {/* Editorial Body */}
-                    <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
-                      <div>
-                        {/* Quiet unboxed metadata line — zero pills */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink/65 tabular-nums">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-semibold text-ink">
-                              {project.index}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span>{project.categoryLabel}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{project.year}</span>
+                      {/* Editorial Body */}
+                      <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
+                        <div>
+                          {/* Quiet unboxed metadata line */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink/65 tabular-nums">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-semibold text-ink">
+                                {project.index}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span>{project.categoryLabel}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{project.year}</span>
+                            </div>
+                            {project.confidential ? (
+                              <span className="text-amber font-semibold">
+                                Private · NDA
+                              </span>
+                            ) : project.liveUrl ? (
+                              <span className="text-amber font-semibold">
+                                Live
+                              </span>
+                            ) : null}
                           </div>
-                          {project.liveUrl && (
-                            <span className="text-amber font-semibold">
-                              Live
-                            </span>
-                          )}
+
+                          <h3
+                            className={`mt-3 font-display font-bold tracking-tight text-ink group-hover:text-amber transition-colors ${
+                              isWide
+                                ? 'text-2xl sm:text-3xl leading-tight'
+                                : 'text-xl sm:text-2xl leading-snug'
+                            }`}
+                          >
+                            {project.title}
+                          </h3>
+
+                          <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-ink/75 line-clamp-3">
+                            {project.tagline}
+                          </p>
                         </div>
 
-                        <h3
-                          className={`mt-3 font-display font-bold tracking-tight text-ink group-hover:text-amber transition-colors ${
-                            isHeroSlot
-                              ? 'text-2xl sm:text-3xl leading-tight'
-                              : 'text-xl sm:text-2xl leading-snug'
+                        <div className="pt-4 border-t border-ink/15 flex items-center justify-between gap-3">
+                          <p className="text-xs font-mono text-ink/70 truncate">
+                            {project.stack.slice(0, 4).join(' · ')}
+                          </p>
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink whitespace-nowrap shrink-0">
+                            <span>Inspect</span>
+                            <ArrowUpRight
+                              className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Editorial Pagination Bar */}
+            {totalPages > 1 && (
+              <nav
+                aria-label="Portfolio works pagination"
+                className="mt-12 pt-6 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4"
+              >
+                <p className="font-mono text-xs text-ink/70 tabular-nums">
+                  Page {String(currentPage).padStart(2, '0')} of{' '}
+                  {String(totalPages).padStart(2, '0')} · Showing{' '}
+                  {String(rangeStart).padStart(2, '0')}–
+                  {String(rangeEnd).padStart(2, '0')} of{' '}
+                  {String(totalFilteredCount).padStart(2, '0')}
+                </p>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleGoToPage(currentPage - 1)}
+                    disabled={currentPage <= 1}
+                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink bg-paper text-ink text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                    <span>Previous</span>
+                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    {Array.from({ length: totalPages }, (_, index) => {
+                      const pageNum = index + 1;
+                      const isCurrent = pageNum === currentPage;
+                      return (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          onClick={() => handleGoToPage(pageNum)}
+                          aria-label={`Go to page ${pageNum}`}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          className={`min-w-[44px] h-11 px-3 border border-ink font-mono text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
+                            isCurrent
+                              ? 'bg-ink text-cerulean'
+                              : 'bg-paper text-ink hover:bg-muted'
                           }`}
                         >
-                          {project.title}
-                        </h3>
+                          {String(pageNum).padStart(2, '0')}
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                        <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-ink/75 line-clamp-3">
-                          {project.tagline}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 border-t border-ink/15 flex items-center justify-between gap-3">
-                        <p className="text-xs font-mono text-ink/70 truncate">
-                          {project.stack.slice(0, 4).join(' · ')}
-                        </p>
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink whitespace-nowrap shrink-0">
-                          <span>Inspect</span>
-                          <ArrowUpRight
-                            className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </div>
-                    </div>
+                  <button
+                    type="button"
+                    onClick={() => handleGoToPage(currentPage + 1)}
+                    disabled={currentPage >= totalPages}
+                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink bg-paper text-ink text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Next</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+              </nav>
+            )}
+          </>
         )}
       </div>
     </section>

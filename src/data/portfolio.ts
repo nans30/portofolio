@@ -1,3 +1,7 @@
+import coverRuralDataSys from '../assets/images/cover_rural_data_sys_1796996371665.jpg';
+import coverWarisanWangsa from '../assets/images/cover_warisan_wangsa_1796996373137.jpg';
+import coverApparelPos from '../assets/images/cover_apparel_pos_1796996372812.jpg';
+import coverHospitalSimrs from '../assets/images/cover_hospital_simrs_1796996452018.jpg';
 import coverPos3d from '../assets/images/cover_pos_3d_1796890728076.jpg';
 import coverMangaReader from '../assets/images/cover_manga_reader_1796890754710.jpg';
 import coverEwalletSystem from '../assets/images/cover_ewallet_system_1796890735166.jpg';
@@ -5,6 +9,7 @@ import cover3dGameReact from '../assets/images/cover_3d_game_react_1796890729408
 
 export type ProjectCategory =
   | 'all'
+  | 'production'
   | 'full-stack'
   | 'frontend-3d'
   | 'mobile-backend'
@@ -36,6 +41,8 @@ export interface PortfolioProject {
   repoUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
+  confidential?: boolean;
+  impactNote?: string;
   featured: boolean;
   coverImage?: string;
   graphic?: ProjectGraphicSpec;
@@ -91,11 +98,11 @@ export const PROFILE = {
   email: 'adnanreno412@gmail.com',
   githubUrl: 'https://github.com/nans30',
   aboutLead:
-    'Building crisp digital products across React, TypeScript, Next.js, Three.js, and Laravel—turning product ideas into responsive, reliable software.',
+    'Building crisp digital products across Laravel, React, TypeScript, Next.js, and Three.js—turning complex operational and product needs into reliable software.',
   aboutParagraphOne:
-    'For over two years I have focused on front-end engineering and modern web architecture, moving steadily from foundational HTML, CSS, and PHP builds into typed full-stack applications backed by Supabase, Express, and real-time Laravel backends.',
+    'For over two years I have focused on front-end and full-stack web engineering, delivering both private production systems (GovTech, HealthTech SIMRS, retail POS, export platforms) and open-source typed web applications.',
   aboutParagraphTwo:
-    'Every repository on GitHub represents a concrete problem solved in public—from spatial 3D WebGL interfaces and Express API readers to virtualized Laravel e-wallet systems and collaborative Figma design sprints.',
+    'From Laravel 12 + PostgreSQL enterprise backends to spatial Three.js interfaces and collaborative Figma design sprints, every build prioritizes structural clarity, speed, and real-world reliability.',
 };
 
 export const CAPABILITIES: CapabilityPillar[] = [
@@ -111,19 +118,20 @@ export const CAPABILITIES: CapabilityPillar[] = [
     title: 'Application Development',
     summary:
       'Designing, engineering, and documenting end-to-end applications across web and cross-platform mobile with clean state management and typed APIs.',
-    deliverables: 'React & Next.js · TypeScript · Flutter & Dart',
+    deliverables: 'Laravel & PHP · React & Next.js · TypeScript',
   },
   {
     index: '03',
     title: 'Web Engineering & 3D',
     summary:
-      'Shipping fast, maintainable web applications with real-time backends, database persistence, and interactive Three.js / WebGL spatial graphics.',
-    deliverables: 'Supabase & Laravel · Three.js · Vercel Deployment',
+      'Shipping fast, maintainable production systems backed by PostgreSQL, MySQL, Supabase, and interactive Three.js / WebGL spatial graphics.',
+    deliverables: 'PostgreSQL & MySQL · Three.js · Production Delivery',
   },
 ];
 
 export const CATEGORY_FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Works' },
+  { id: 'production', label: 'Production / NDA' },
   { id: 'full-stack', label: 'Full-Stack' },
   { id: 'frontend-3d', label: 'Frontend & 3D' },
   { id: 'mobile-backend', label: 'Mobile & Backend' },
@@ -132,8 +140,116 @@ export const CATEGORY_FILTERS: { id: ProjectCategory; label: string }[] = [
 
 export const PROJECTS: PortfolioProject[] = [
   {
-    id: 'pos-3d',
+    id: 'rural-socioeconomic-data',
     index: '01',
+    title: 'Rural & Community Socioeconomic Data System',
+    subtitle: 'Village & Community Socioeconomic Data Collection Platform',
+    category: 'production',
+    categoryLabel: 'GovTech & HRIS',
+    year: '2026',
+    updatedAt: 'Sep 2026',
+    sourceLabel: 'Production · Private / NDA',
+    tagline:
+      'An internal Laravel 12 web system for structured community and village-level census collection, household demographics, and regional audit reporting.',
+    overview:
+      'An internal Laravel 12 web system designed for structured community and village-level data collection, centralizing household demographics, socioeconomic indicators, and regional reporting for local administrators.',
+    role: 'Full-Stack Laravel Engineer',
+    highlights: [
+      'Structured Village & Household Demographic Data Collection across regional zones.',
+      'Socioeconomic Profiling & Community Needs Assessment with automated welfare tiers.',
+      'Regional Aggregation Dashboards & Exportable Audit Reports for local administrators.',
+      'Multi-Tier Access Control (RBAC) & Data Validation built with Laravel 12 and PostgreSQL.',
+    ],
+    stack: ['Laravel 12', 'PHP', 'PostgreSQL', 'REST API', 'Tailwind CSS'],
+    confidential: true,
+    impactNote: 'Laravel 12 · Internal NDA',
+    featured: true,
+    coverImage: coverRuralDataSys,
+  },
+  {
+    id: 'warisan-wangsa',
+    index: '02',
+    title: 'Warisan Wangsa',
+    subtitle: 'Export Platform & Nusantara Spice Commodity Catalog',
+    category: 'production',
+    categoryLabel: 'E-Commerce & Export',
+    year: '2026',
+    updatedAt: 'Production · 2026',
+    sourceLabel: 'Production · Private / NDA',
+    tagline:
+      'Bilingual (ID/EN) Indonesian spice and agricultural export platform connecting 100+ farmers to global markets with direct WhatsApp B2B inquiry.',
+    overview:
+      'A bilingual (ID/EN) export platform empowering Indonesian spice and agricultural producers to reach global markets, featuring a curated commodity catalog (cloves, nutmeg, vanilla, cocoa, tea, mace, cardamom, ginger) and direct WhatsApp B2B export inquiry.',
+    role: 'Front-End & Web Developer',
+    highlights: [
+      'Curated Nusantara Spice & Commodity Catalog tailored for export-grade buyers.',
+      'Bilingual ID/EN Experience with direct WhatsApp B2B export consultation flows.',
+      'Export Logistics & Container Volume Consultation structure for international orders.',
+      'Quality Certification Traceability covering Halal, BPOM, and Organic standards.',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Bilingual ID/EN', 'B2B Export'],
+    confidential: true,
+    impactNote: '100+ Farmers · Global Market',
+    featured: true,
+    coverImage: coverWarisanWangsa,
+  },
+  {
+    id: 'apparel-store-pos',
+    index: '03',
+    title: 'Apparel Store & Order Management',
+    subtitle: 'Clothing Store Operations, Ordering & Reporting System',
+    category: 'production',
+    categoryLabel: 'Web & Business',
+    year: '2025',
+    updatedAt: 'Aug – Sep 2025',
+    sourceLabel: 'Production · Private / NDA',
+    tagline:
+      'End-to-end clothing retail management platform handling size/variant stock, customer order fulfillment, cashier POS checkout, and profit reporting.',
+    overview:
+      'An end-to-end clothing store management system handling apparel inventory, customer order processing, cashier checkout, and comprehensive reports for every transaction across the store.',
+    role: 'Full-Stack Laravel Developer',
+    highlights: [
+      'Clothing Store Inventory & Size/Variant Stock Management across SKU lines.',
+      'Customer Order Processing, Reservations & Fulfillment Tracking in real time.',
+      'Comprehensive Store Transaction Ledger with daily and monthly sales reports.',
+      'Profit Margin, Expense & Cashier Settlement Reporting built on Laravel and MySQL.',
+    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'POS', 'Tailwind CSS'],
+    confidential: true,
+    impactNote: '100% Real-Time · Full Store Reports',
+    featured: true,
+    coverImage: coverApparelPos,
+  },
+  {
+    id: 'hospital-simrs-core',
+    index: '04',
+    title: 'Hospital SIMRS Core',
+    subtitle: 'Hospital Information System & Electronic Medical Records',
+    category: 'production',
+    categoryLabel: 'HealthTech',
+    year: '2025',
+    updatedAt: 'Jun – Jul 2025',
+    sourceLabel: 'Production · Private / NDA',
+    tagline:
+      'Core hospital management platform delivering ICD-10 electronic medical records, outpatient clinic queues, e-prescriptions, and live bed occupancy.',
+    overview:
+      'Core hospital management system featuring ICD-10 standardized electronic medical records, outpatient clinic queuing, electronic pharmacy prescriptions, and real-time inpatient bed availability.',
+    role: 'Full-Stack Systems Developer',
+    highlights: [
+      'ICD-10 Standardized Electronic Medical Records (EMR) for accurate clinical charting.',
+      'Outpatient Clinic Queue & Specialist Scheduling reducing patient wait time by 60%.',
+      'Electronic Pharmacy Integration (E-Prescription) synced directly with clinical orders.',
+      'Real-Time Inpatient Bed Occupancy Management backed by Laravel and PostgreSQL.',
+    ],
+    stack: ['Laravel', 'PHP', 'PostgreSQL', 'SIMRS', 'HealthTech'],
+    confidential: true,
+    impactNote: '-60% Wait Time · 100% Accuracy',
+    featured: true,
+    coverImage: coverHospitalSimrs,
+  },
+  {
+    id: 'pos-3d',
+    index: '05',
     title: 'POS Spatial Interface',
     subtitle: 'Interactive Point of Sale',
     category: 'frontend-3d',
@@ -161,7 +277,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'manga-api',
-    index: '02',
+    index: '06',
     title: 'Ciaran Manga Reader',
     subtitle: 'Full-Stack Catalog & API Proxy',
     category: 'full-stack',
@@ -189,7 +305,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'e-wallet-platform',
-    index: '03',
+    index: '07',
     title: 'Real-Time E-Wallet System',
     subtitle: 'React Client & Laravel Backend',
     category: 'full-stack',
@@ -217,7 +333,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: '3d-game-react',
-    index: '04',
+    index: '08',
     title: '3D Physics Sandbox',
     subtitle: 'Browser WebGL Game Prototype',
     category: 'frontend-3d',
@@ -243,7 +359,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'react-webcourse',
-    index: '05',
+    index: '09',
     title: 'React Web Course Platform',
     subtitle: 'Online Course Storefront',
     category: 'frontend-3d',
@@ -276,7 +392,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'muslim-app',
-    index: '06',
+    index: '10',
     title: 'Muslim Companion App',
     subtitle: 'Cross-Platform Flutter Utility',
     category: 'mobile-backend',
@@ -307,18 +423,18 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'api-food',
-    index: '07',
+    index: '11',
     title: 'Food Explorer REST App',
-    subtitle: 'Featured Portopolio Milestone',
+    subtitle: 'Featured Archive Milestone',
     category: 'frontend-3d',
     categoryLabel: 'Frontend & 3D',
     year: '2024',
     updatedAt: '2024-12-13',
-    sourceLabel: 'Portopolio Archive · nans30/api-food',
+    sourceLabel: 'GitHub · nans30/api-food',
     tagline:
-      'My first asynchronous JavaScript and external REST API web application built around culinary discovery and recipes.',
+      'Asynchronous JavaScript and external REST API web application built around culinary discovery and recipes.',
     overview:
-      'Featured in my original portopolio site, Food Explorer marked my breakthrough into asynchronous browser programming—fetching, filtering, and rendering live culinary records using vanilla JavaScript, HTML, and CSS.',
+      'Food Explorer marked an early breakthrough into asynchronous browser programming—fetching, filtering, and rendering live culinary records using vanilla JavaScript, HTML, and CSS.',
     role: 'Front-End Developer',
     highlights: [
       'Direct REST API consumption and dynamic DOM rendering with zero framework overhead.',
@@ -340,18 +456,18 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'ui-ux-competition',
-    index: '08',
+    index: '12',
     title: 'UI/UX Competition Concept',
     subtitle: '14-Day Collaborative Design Sprint',
     category: 'ui-ux',
     categoryLabel: 'UI/UX & Archive',
     year: '2024',
     updatedAt: '2024-09-01',
-    sourceLabel: 'Portopolio Archive · Figma',
+    sourceLabel: 'Archive · Figma Prototype',
     tagline:
       'Collaborative 3-person UI/UX competition application designed from research to high-fidelity clickable prototype in 14 days.',
     overview:
-      'Highlighted in my original portopolio, this team competition entry challenged three designers to map user journeys, establish a unified component library, and ship an end-to-end interactive Figma prototype within two weeks.',
+      'This team competition entry challenged three designers to map user journeys, establish a unified component library, and ship an end-to-end interactive Figma prototype within two weeks.',
     role: 'UI/UX Designer (3-Person Team)',
     highlights: [
       'Completed full discovery, wireframing, visual system, and clickable flows in 14 days.',
@@ -372,23 +488,23 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'php-restaurant-dashboard',
-    index: '09',
+    index: '13',
     title: 'Restaurant Admin Dashboard',
     subtitle: '4-Table Relational PHP System',
     category: 'mobile-backend',
     categoryLabel: 'Mobile & Backend',
     year: '2024',
     updatedAt: '2024-10-18',
-    sourceLabel: 'Portopolio Archive · nans30/php-restoran',
+    sourceLabel: 'GitHub · nans30/php-restoran',
     tagline:
       'Relational restaurant management dashboard built with PHP and MariaDB across four mutually structured database tables.',
     overview:
-      'Featured in my original portopolio, this server-rendered PHP application models menu catalog, orders, tables, and administration records across four interconnected relational database tables with full CRUD controls.',
+      'Server-rendered PHP application modeling menu catalog, orders, tables, and administration records across four interconnected relational database tables with full CRUD controls.',
     role: 'Backend & Full-Stack Developer',
     highlights: [
       'Normalized 4-table MariaDB relational schema handling restaurant operations cleanly.',
       'Complete administrative CRUD workflows built with pure PHP, HTML, CSS, and JavaScript.',
-      'Served as the relational database foundation leading into later Laravel and Supabase builds.',
+      'Served as the relational database foundation leading into later Laravel and PostgreSQL builds.',
     ],
     stack: ['PHP', 'MariaDB', 'HTML/CSS', 'JavaScript'],
     repoName: 'php-restoran',
@@ -445,14 +561,19 @@ export const STACK_DOMAINS: StackDomain[] = [
     subtitle: 'Laravel APIs, relational databases, and real-time data sync',
     items: [
       {
-        name: 'Laravel',
-        focus: 'REST APIs, Echo/Pusher real-time broadcasts',
+        name: 'Laravel 12',
+        focus: 'Enterprise RBAC, REST APIs, Echo/Pusher real-time events',
         icon: 'laravel',
       },
       {
         name: 'PHP',
-        focus: 'Server-rendered apps and structured CRUD backends',
+        focus: 'Production HealthTech, GovTech, and retail backends',
         icon: 'php',
+      },
+      {
+        name: 'PostgreSQL / MySQL',
+        focus: 'Normalized schemas, census & clinical SIMRS databases',
+        icon: 'mariadb',
       },
       {
         name: 'Supabase & IndexedDB',
@@ -463,11 +584,6 @@ export const STACK_DOMAINS: StackDomain[] = [
         name: 'Node.js & Express',
         focus: 'Custom API proxy services and server logic',
         icon: 'nodejs',
-      },
-      {
-        name: 'MariaDB / SQL',
-        focus: 'Normalized multi-table relational schemas',
-        icon: 'mariadb',
       },
     ],
   },
@@ -502,15 +618,15 @@ export const STACK_DOMAINS: StackDomain[] = [
 export const LEARNING_TIMELINE: TimelineEntry[] = [
   {
     period: '2026',
-    title: 'Typed Full-Stack, Real-Time & 3D Web',
+    title: 'Production GovTech, Export Platforms & 3D Web',
     detail:
-      'Shipped production TypeScript apps on Vercel including POS Spatial Interface (Three.js), Ciaran Manga Reader (Express API), 3D Physics Sandbox, and a real-time React + Laravel E-Wallet platform.',
+      'Delivered internal Laravel 12 + PostgreSQL regional census software, the bilingual Warisan Wangsa spice export platform, POS Spatial Interface (Three.js), Ciaran Manga Reader, and a real-time React + Laravel E-Wallet.',
   },
   {
     period: '2025',
-    title: 'React Ecosystem & Cross-Platform Mobile',
+    title: 'HealthTech SIMRS, Retail POS & Cross-Platform Mobile',
     detail:
-      'Expanded into multi-page React applications (React Web Course, Landing Page Route) and cross-platform Flutter/Dart development with Muslim Companion App.',
+      'Shipped Hospital SIMRS Core (ICD-10 EMR & clinic queuing) and Apparel Store & Order Management in Laravel alongside React Web Course and Flutter mobile development.',
   },
   {
     period: '2023 – 2024',

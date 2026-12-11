@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
+  Lock,
   X,
 } from 'lucide-react';
 import { PortfolioProject } from '../data/portfolio';
@@ -120,6 +121,11 @@ export function ProjectModal({
                   <p className="mt-1.5 font-display text-base font-medium text-ink/70">
                     {project.subtitle}
                   </p>
+                  {project.impactNote && (
+                    <p className="mt-2 font-mono text-xs font-semibold text-amber">
+                      {project.impactNote}
+                    </p>
+                  )}
                 </div>
 
                 <p className="text-[15px] leading-relaxed text-ink/85">
@@ -154,7 +160,7 @@ export function ProjectModal({
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons / NDA Confidentiality Notice */}
               <div className="pt-5 border-t border-ink flex flex-wrap items-center gap-3">
                 {project.liveUrl && (
                   <a
@@ -178,6 +184,23 @@ export function ProjectModal({
                     <span>View on GitHub</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
+                )}
+
+                {project.confidential && !project.liveUrl && !project.repoUrl && (
+                  <div className="w-full flex flex-wrap items-center justify-between gap-4">
+                    <div className="inline-flex items-center gap-2 text-xs font-mono text-ink/75">
+                      <Lock className="w-3.5 h-3.5 text-amber shrink-0" aria-hidden="true" />
+                      <span>Private production system · Protected under client NDA</span>
+                    </div>
+                    <a
+                      href="#contact"
+                      onClick={onClose}
+                      className="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 text-xs font-semibold border-2 border-ink hover:bg-cerulean hover:text-ink transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Discuss Similar Build</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 )}
               </div>
             </div>
