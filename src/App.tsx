@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -13,13 +13,43 @@ import {
   PROJECTS,
 } from './data/portfolio';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 4;
+const THEME_STORAGE_KEY = 'ciaran-theme';
+
+type ThemeMode = 'light' | 'dark';
+
+function getInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage access errors in sandboxed iframes
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+}
 
 export default function App() {
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'all') return PROJECTS;
@@ -79,11 +109,13 @@ export default function App() {
   }, [filteredProjects, selectedIndex]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-paper text-ink">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-paper text-ink dark:bg-[#0B0D0F] dark:text-paper transition-colors duration-200">
+      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
       <main className="flex-1">
         <HeroSection />
+
+        <AboutSection />
 
         <WorksSection
           projects={paginatedProjects}
@@ -97,8 +129,6 @@ export default function App() {
           onPageChange={setCurrentPage}
           onOpenProject={handleOpenProject}
         />
-
-        <AboutSection />
 
         <StackSection />
 

@@ -59,20 +59,22 @@ export function WorksSection({
     <section
       id="work"
       ref={sectionRef}
-      className="bg-paper text-ink border-b-2 border-ink"
+      className="bg-muted dark:bg-[#111518] text-ink dark:text-paper border-b-2 border-ink dark:border-paper/20 transition-colors duration-200"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-ink items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-ink dark:border-paper/20 items-end">
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-xs text-ink/75">(Selected Works)</p>
-              <p className="font-mono text-xs tabular-nums text-ink/65">
+              <p className="font-mono text-xs text-ink/75 dark:text-cerulean">
+                (Selected Works)
+              </p>
+              <p className="font-mono text-xs tabular-nums text-ink/65 dark:text-paper/65">
                 {totalFilteredCount} / {totalCount}
               </p>
             </div>
 
-            <div className="border-2 border-ink bg-ink p-4 text-paper">
+            <div className="border-2 border-ink dark:border-paper/25 bg-ink p-4 text-paper">
               <svg
                 viewBox="0 0 320 88"
                 aria-hidden="true"
@@ -100,10 +102,10 @@ export function WorksSection({
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.05]">
               Production systems, GitHub builds, and featured archive.
             </h2>
-            <p className="mt-4 text-base text-ink/75 max-w-[62ch]">
+            <p className="mt-4 text-base text-ink/75 dark:text-paper/70 max-w-[62ch]">
               Spanning confidential Laravel &amp; PostgreSQL production software
               (GovTech, HealthTech SIMRS, retail POS, export platforms) alongside
-              open-source React, TypeScript, and 3D WebGL repositories. Select any
+              open-source React, TypeScript, and mobile repositories. Select any
               work to inspect full architecture highlights.
             </p>
           </div>
@@ -113,7 +115,7 @@ export function WorksSection({
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="py-6 flex flex-wrap items-center justify-between gap-4 border-b border-ink"
+          className="py-6 flex flex-wrap items-center justify-between gap-4 border-b border-ink dark:border-paper/20"
         >
           <div className="flex flex-wrap items-center gap-2">
             {CATEGORY_FILTERS.map((filter) => {
@@ -125,10 +127,10 @@ export function WorksSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSelectCategory(filter.id)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-medium border border-ink transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2 text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-ink text-cerulean'
-                      : 'bg-paper text-ink hover:bg-muted'
+                      ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean font-semibold'
+                      : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper/85 dark:border-paper/25 dark:hover:bg-[#1B2228]'
                   }`}
                 >
                   {filter.label}
@@ -137,7 +139,7 @@ export function WorksSection({
             })}
           </div>
 
-          <p className="text-xs font-mono text-ink/65 tabular-nums">
+          <p className="text-xs font-mono text-ink/65 dark:text-paper/65 tabular-nums">
             Showing {String(rangeStart).padStart(2, '0')}–
             {String(rangeEnd).padStart(2, '0')} of{' '}
             {String(totalFilteredCount).padStart(2, '0')} works
@@ -146,14 +148,14 @@ export function WorksSection({
 
         {/* Empty State Recovery */}
         {projects.length === 0 ? (
-          <div className="py-20 text-center border-b border-ink">
+          <div className="py-20 text-center border-b border-ink dark:border-paper/20">
             <p className="font-display text-2xl font-semibold">
               No projects match this category right now.
             </p>
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-paper text-sm font-semibold border border-ink hover:bg-paper hover:text-ink transition-colors"
+              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-ink dark:bg-cerulean text-paper dark:text-ink text-sm font-semibold border border-ink dark:border-cerulean hover:bg-paper hover:text-ink transition-colors"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Reset Filter</span>
@@ -169,16 +171,16 @@ export function WorksSection({
                 return (
                   <article
                     key={project.id}
-                    className={`${colClass} group border border-ink bg-paper flex flex-col transition-colors duration-150 hover:bg-muted/45`}
+                    className={`${colClass} group border border-ink dark:border-paper/20 bg-paper dark:bg-[#12161A] flex flex-col transition-colors duration-150 hover:bg-muted/45 dark:hover:bg-[#181E24] dark:hover:border-cerulean/60`}
                   >
                     <button
                       type="button"
                       onClick={(e) => onOpenProject(project, e.currentTarget)}
-                      className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-amber"
+                      className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-amber dark:focus-visible:ring-cerulean"
                     >
                       {/* Media Frame */}
                       <div
-                        className={`w-full border-b border-ink overflow-hidden ${
+                        className={`w-full border-b border-ink dark:border-paper/20 overflow-hidden ${
                           isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
                         }`}
                       >
@@ -189,9 +191,9 @@ export function WorksSection({
                       <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
                         <div>
                           {/* Quiet unboxed metadata line */}
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink/65 tabular-nums">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink/65 dark:text-paper/65 tabular-nums">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-semibold text-ink">
+                              <span className="font-semibold text-ink dark:text-paper">
                                 {project.index}
                               </span>
                               <span aria-hidden="true">·</span>
@@ -200,18 +202,18 @@ export function WorksSection({
                               <span>{project.year}</span>
                             </div>
                             {project.confidential ? (
-                              <span className="text-amber font-semibold">
+                              <span className="text-amber dark:text-cerulean font-semibold">
                                 Private · NDA
                               </span>
                             ) : project.liveUrl ? (
-                              <span className="text-amber font-semibold">
+                              <span className="text-amber dark:text-cerulean font-semibold">
                                 Live
                               </span>
                             ) : null}
                           </div>
 
                           <h3
-                            className={`mt-3 font-display font-bold tracking-tight text-ink group-hover:text-amber transition-colors ${
+                            className={`mt-3 font-display font-bold tracking-tight text-ink dark:text-paper group-hover:text-amber dark:group-hover:text-cerulean transition-colors ${
                               isWide
                                 ? 'text-2xl sm:text-3xl leading-tight'
                                 : 'text-xl sm:text-2xl leading-snug'
@@ -220,16 +222,16 @@ export function WorksSection({
                             {project.title}
                           </h3>
 
-                          <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-ink/75 line-clamp-3">
+                          <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-ink/75 dark:text-paper/70 line-clamp-3">
                             {project.tagline}
                           </p>
                         </div>
 
-                        <div className="pt-4 border-t border-ink/15 flex items-center justify-between gap-3">
-                          <p className="text-xs font-mono text-ink/70 truncate">
+                        <div className="pt-4 border-t border-ink/15 dark:border-paper/15 flex items-center justify-between gap-3">
+                          <p className="text-xs font-mono text-ink/70 dark:text-paper/65 truncate">
                             {project.stack.slice(0, 4).join(' · ')}
                           </p>
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink whitespace-nowrap shrink-0">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink dark:text-paper whitespace-nowrap shrink-0">
                             <span>Inspect</span>
                             <ArrowUpRight
                               className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -248,9 +250,9 @@ export function WorksSection({
             {totalPages > 1 && (
               <nav
                 aria-label="Portfolio works pagination"
-                className="mt-12 pt-6 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4"
+                className="mt-12 pt-6 border-t-2 border-ink dark:border-paper/20 flex flex-col sm:flex-row items-center justify-between gap-4"
               >
-                <p className="font-mono text-xs text-ink/70 tabular-nums">
+                <p className="font-mono text-xs text-ink/70 dark:text-paper/65 tabular-nums">
                   Page {String(currentPage).padStart(2, '0')} of{' '}
                   {String(totalPages).padStart(2, '0')} · Showing{' '}
                   {String(rangeStart).padStart(2, '0')}–
@@ -263,7 +265,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink bg-paper text-ink text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean dark:hover:bg-cerulean dark:hover:text-ink dark:hover:border-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     <span>Previous</span>
@@ -280,10 +282,10 @@ export function WorksSection({
                           onClick={() => handleGoToPage(pageNum)}
                           aria-label={`Go to page ${pageNum}`}
                           aria-current={isCurrent ? 'page' : undefined}
-                          className={`min-w-[44px] h-11 px-3 border border-ink font-mono text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
+                          className={`min-w-[44px] h-11 px-3 border font-mono text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
                             isCurrent
-                              ? 'bg-ink text-cerulean'
-                              : 'bg-paper text-ink hover:bg-muted'
+                              ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean'
+                              : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper dark:border-paper/25 dark:hover:bg-[#1B2228]'
                           }`}
                         >
                           {String(pageNum).padStart(2, '0')}
@@ -296,7 +298,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink bg-paper text-ink text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean dark:hover:bg-cerulean dark:hover:text-ink dark:hover:border-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -1,6 +1,7 @@
-import { FormEvent, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { InteractiveGlobeCanvas } from './InteractiveGlobeCanvas';
 
 interface FormErrors {
   name?: string;
@@ -8,13 +9,63 @@ interface FormErrors {
   message?: string;
 }
 
+type InquiryTopic = 'project' | 'collaboration' | 'role';
+
+const TOPICS: {
+  id: InquiryTopic;
+  label: string;
+  subjectPrefix: string;
+  placeholder: string;
+}[] = [
+  {
+    id: 'project',
+    label: 'Project Inquiry',
+    subjectPrefix: 'Project Inquiry',
+    placeholder: 'Tell me about the product scope, goals, and target timeline...',
+  },
+  {
+    id: 'collaboration',
+    label: 'Collaboration',
+    subjectPrefix: 'Collaboration Proposal',
+    placeholder: 'Share what you are building and how we can collaborate...',
+  },
+  {
+    id: 'role',
+    label: 'Full-Time Role',
+    subjectPrefix: 'Engineering Role Opportunity',
+    placeholder: 'Share the team, role focus, and tech stack details...',
+  },
+];
+
+function formatUtcPlus7Clock(date: Date): string {
+  const utcMs = date.getTime() + date.getTimezoneOffset() * 60_000;
+  const target = new Date(utcMs + 7 * 3600_000);
+  const hh = String(target.getHours()).padStart(2, '0');
+  const mm = String(target.getMinutes()).padStart(2, '0');
+  const ss = String(target.getSeconds()).padStart(2, '0');
+  return `${hh}:${mm}:${ss} UTC+7`;
+}
+
 export function ContactSection() {
+  const [topic, setTopic] = useState<InquiryTopic>('project');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [clock, setClock] = useState(() => formatUtcPlus7Clock(new Date()));
+
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setClock(formatUtcPlus7Clock(new Date()));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const activeTopic = TOPICS.find((t) => t.id === topic) ?? TOPICS[0];
 
   const handleCopyEmail = async () => {
     try {
@@ -54,41 +105,249 @@ export function ContactSection() {
     setSubmitted(false);
   };
 
+  const handleFocusForm = () => {
+    nameInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 280);
+  };
+
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `Portfolio Inquiry from ${name.trim() || 'Visitor'}`
+    `${activeTopic.subjectPrefix} from ${name.trim() || 'Visitor'}`
   )}&body=${encodeURIComponent(
-    `${message.trim()}\n\nReply to: ${name.trim()} (${email.trim()})`
+    `[${activeTopic.label}]\n\n${message.trim()}\n\nReply to: ${name.trim()} (${email.trim()})`
   )}`;
 
   return (
-    <section id="contact" className="bg-teal-slate text-ink border-b-2 border-ink">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Left Column: Direct Details */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8">
-            <div>
-              <p className="font-mono text-xs text-ink/80">(Contact)</p>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.05]">
-                Let&apos;s build something sharp together.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-ink/85 max-w-[46ch]">
-                Open to front-end, full-stack, and UI/UX engineering
-                collaborations, freelance product builds, and full-time roles.
+    <section
+      id="contact"
+      className="bg-teal-slate dark:bg-[#112226] text-ink dark:text-paper border-b-2 border-ink dark:border-paper/20 transition-colors duration-200"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 lg:pt-24 pb-12 lg:pb-16">
+        {/* Top Interactive Split: Minimalist Inquiry Form + Draggable 3D Globe */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Direct Copy & Minimal Underline Form */}
+          <div className="lg:col-span-7 bg-paper dark:bg-[#0D1114] border-2 border-ink dark:border-paper/25 p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-ink/15 dark:border-paper/15">
+              <p className="font-mono text-xs text-ink/75 dark:text-cerulean">
+                (Contact · Remote Worldwide)
+              </p>
+              <p className="font-mono text-xs tabular-nums text-ink/75 dark:text-paper/75">
+                {clock}
               </p>
             </div>
 
-            <dl className="divide-y divide-ink border-t border-b border-ink">
-              <div className="py-5 flex items-center justify-between gap-4">
-                <div>
-                  <dt className="font-mono text-xs text-ink/70">Email</dt>
-                  <dd className="mt-1 font-display text-base sm:text-lg font-semibold break-all">
+            <div className="mt-6">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.04]">
+                Let&apos;s build something meaningful.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink/75 dark:text-paper/70 max-w-[56ch]">
+                Available for front-end, full-stack Laravel &amp; React builds,
+                UI/UX collaborations, and product engineering roles.
+              </p>
+            </div>
+
+            {submitted ? (
+              <div className="mt-8 pt-6 border-t border-ink/15 dark:border-paper/15 space-y-5">
+                <p className="font-mono text-xs text-amber dark:text-cerulean font-semibold">
+                  {activeTopic.label} Prepared
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                  Thanks, {name.trim()}. Your note is ready to send.
+                </h3>
+                <p className="text-sm sm:text-base leading-relaxed text-ink/80 dark:text-paper/75 max-w-[54ch]">
+                  Click below to open your email app pre-filled with your{' '}
+                  {activeTopic.label.toLowerCase()} to{' '}
+                  <span className="font-mono text-sm font-semibold dark:text-paper">
                     {PROFILE.email}
-                  </dd>
+                  </span>
+                  .
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-cerulean hover:bg-cerulean hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    <span>Open in Mail App</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-2 bg-paper dark:bg-[#151B20] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-muted dark:hover:border-cerulean transition-colors"
+                  >
+                    <span>Write Another Note</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
+                {/* Interactive Inquiry Topic Selector */}
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink/65 dark:text-paper/60 mb-2.5">
+                    Select Inquiry Type
+                  </p>
+                  <div
+                    role="radiogroup"
+                    aria-label="Inquiry type"
+                    className="flex flex-wrap gap-2"
+                  >
+                    {TOPICS.map((item) => {
+                      const active = topic === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setTopic(item.id)}
+                          className={`px-3.5 py-2 text-xs font-mono font-semibold border transition-colors whitespace-nowrap ${
+                            active
+                              ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean'
+                              : 'bg-paper text-ink border-ink/40 hover:border-ink dark:bg-[#141A1F] dark:text-paper/80 dark:border-paper/25 dark:hover:border-cerulean'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Clean Editorial Underline Inputs */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono text-xs font-semibold text-ink dark:text-paper/90 mb-1.5"
+                    >
+                      Your name
+                    </label>
+                    <input
+                      ref={nameInputRef}
+                      id="contact-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                      placeholder="Alex Morgan"
+                      className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/30 dark:border-paper/25 placeholder:text-ink/40 dark:placeholder:text-paper/35 focus:border-ink dark:focus:border-cerulean focus:outline-none transition-colors"
+                      aria-invalid={Boolean(errors.name)}
+                    />
+                    {errors.name && (
+                      <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-rose-400">
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono text-xs font-semibold text-ink dark:text-paper/90 mb-1.5"
+                    >
+                      Email address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                      placeholder="you@company.com"
+                      className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/30 dark:border-paper/25 placeholder:text-ink/40 dark:placeholder:text-paper/35 focus:border-ink dark:focus:border-cerulean focus:outline-none transition-colors"
+                      aria-invalid={Boolean(errors.email)}
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-rose-400">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono text-xs font-semibold text-ink dark:text-paper/90 mb-1.5"
+                  >
+                    How can we work together?
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                    }}
+                    placeholder={activeTopic.placeholder}
+                    className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/30 dark:border-paper/25 placeholder:text-ink/40 dark:placeholder:text-paper/35 focus:border-ink dark:focus:border-cerulean focus:outline-none resize-y transition-colors"
+                    aria-invalid={Boolean(errors.message)}
+                  />
+                  {errors.message && (
+                    <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-rose-400">
+                      {errors.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-6 py-3.5 text-sm font-semibold border-2 border-ink dark:border-cerulean hover:bg-cerulean hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors duration-150 whitespace-nowrap"
+                  >
+                    <span>Prepare Message</span>
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono font-semibold border border-ink dark:border-paper/30 bg-muted/60 dark:bg-[#141A1F] text-ink dark:text-paper hover:bg-ink hover:text-cerulean dark:hover:border-cerulean dark:hover:text-cerulean transition-colors whitespace-nowrap"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Copied {PROFILE.email}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{PROFILE.email}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+
+          {/* Right Column: Interactive Draggable 3D Dotted Globe + Direct Channels */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <InteractiveGlobeCanvas />
+
+            <div className="border-2 border-ink dark:border-paper/20 bg-paper/95 dark:bg-[#0D1114] divide-y divide-ink/15 dark:divide-paper/15">
+              <div className="px-5 py-4 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] text-ink/65 dark:text-paper/60">
+                    Direct Email
+                  </p>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="mt-0.5 block font-display text-sm sm:text-base font-bold text-ink dark:text-paper hover:text-amber dark:hover:text-cerulean truncate transition-colors"
+                  >
+                    {PROFILE.email}
+                  </a>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-paper text-ink text-xs font-semibold border border-ink hover:bg-ink hover:text-cerulean transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-ink dark:border-paper/25 bg-paper dark:bg-[#141A1F] text-ink dark:text-paper text-xs font-semibold hover:bg-ink hover:text-cerulean dark:hover:bg-cerulean dark:hover:text-ink transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedEmail ? (
                     <>
@@ -104,174 +363,55 @@ export function ContactSection() {
                 </button>
               </div>
 
-              <div className="py-5 flex items-center justify-between gap-4">
-                <div>
-                  <dt className="font-mono text-xs text-ink/70">GitHub</dt>
-                  <dd className="mt-1 font-mono text-sm font-semibold">
+              <div className="px-5 py-4 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] text-ink/65 dark:text-paper/60">
+                    GitHub Repositories
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-ink dark:text-paper truncate">
                     github.com/{PROFILE.handle}
-                  </dd>
+                  </p>
                 </div>
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-ink text-paper text-xs font-semibold border border-ink hover:bg-paper hover:text-ink transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-ink dark:bg-cerulean text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-cerulean hover:bg-paper hover:text-ink dark:hover:bg-paper dark:hover:text-ink transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Profile</span>
+                  <span>GitHub</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
-            </dl>
-          </div>
-
-          {/* Right Column: Editorial Inquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="bg-paper border-2 border-ink p-6 sm:p-8 lg:p-10">
-              {submitted ? (
-                <div className="space-y-6 py-4">
-                  <p className="font-mono text-xs text-amber font-semibold">
-                    Message Prepared
-                  </p>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-                    Thanks, {name.trim()}. Your note is ready to send.
-                  </h3>
-                  <p className="text-sm sm:text-base leading-relaxed text-ink/80 max-w-[54ch]">
-                    Because this portfolio runs directly in your browser without a
-                    third-party form tracker, click below to launch your mail
-                    client pre-filled with your message to{' '}
-                    <span className="font-mono text-sm font-semibold">
-                      {PROFILE.email}
-                    </span>
-                    .
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={mailtoHref}
-                      className="inline-flex items-center gap-2 bg-ink text-paper px-5 py-3 text-sm font-semibold border-2 border-ink hover:bg-cerulean hover:text-ink transition-colors"
-                    >
-                      <Mail className="w-4 h-4" aria-hidden="true" />
-                      <span>Open in Mail App</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex items-center gap-2 bg-paper text-ink px-5 py-3 text-sm font-semibold border-2 border-ink hover:bg-muted transition-colors"
-                    >
-                      <span>Write Another Message</span>
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  <div className="pb-4 border-b border-ink/20">
-                    <h3 className="font-display text-2xl font-bold tracking-tight">
-                      Send a direct message
-                    </h3>
-                    <p className="mt-1 text-sm text-ink/70">
-                      Share project details, collaboration ideas, or role
-                      opportunities.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block font-mono text-xs font-semibold text-ink mb-2"
-                      >
-                        Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => {
-                          setName(e.target.value);
-                          if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-                        }}
-                        placeholder="Your full name"
-                        className="w-full px-4 py-3 text-sm bg-paper text-ink border border-ink placeholder:text-ink/40 focus:border-amber focus:outline-none"
-                        aria-invalid={Boolean(errors.name)}
-                      />
-                      {errors.name && (
-                        <p className="mt-1.5 text-xs font-medium text-red-700">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block font-mono text-xs font-semibold text-ink mb-2"
-                      >
-                        Email
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
-                        }}
-                        placeholder="you@domain.com"
-                        className="w-full px-4 py-3 text-sm bg-paper text-ink border border-ink placeholder:text-ink/40 focus:border-amber focus:outline-none"
-                        aria-invalid={Boolean(errors.email)}
-                      />
-                      {errors.email && (
-                        <p className="mt-1.5 text-xs font-medium text-red-700">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="block font-mono text-xs font-semibold text-ink mb-2"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={5}
-                      value={message}
-                      onChange={(e) => {
-                        setMessage(e.target.value);
-                        if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
-                      }}
-                      placeholder="Tell me about the project, timeline, or role..."
-                      className="w-full px-4 py-3 text-sm bg-paper text-ink border border-ink placeholder:text-ink/40 focus:border-amber focus:outline-none resize-y"
-                      aria-invalid={Boolean(errors.message)}
-                    />
-                    {errors.message && (
-                      <p className="mt-1.5 text-xs font-medium text-red-700">
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 text-sm font-semibold border-2 border-ink hover:bg-cerulean hover:text-ink transition-colors duration-150 whitespace-nowrap"
-                    >
-                      <span>Prepare Message</span>
-                      <Send className="w-4 h-4" aria-hidden="true" />
-                    </button>
-
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="editorial-link text-xs font-mono text-ink/75"
-                    >
-                      Or email {PROFILE.email} directly
-                    </a>
-                  </div>
-                </form>
-              )}
             </div>
+          </div>
+        </div>
+
+        {/* Monumental Editorial Statement Strip (inspired by bold typographic closing banner) */}
+        <div className="mt-10 border-2 border-ink dark:border-paper/25 bg-ink text-paper px-6 sm:px-10 py-10 sm:py-12">
+          <div className="flex flex-col items-center text-center">
+            <h3 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.95] text-paper uppercase">
+              Let&apos;s Work Together.
+            </h3>
+
+            <button
+              type="button"
+              onClick={handleFocusForm}
+              className="mt-8 w-full max-w-2xl group flex items-center gap-4 text-xs sm:text-sm font-mono text-paper/80 hover:text-cerulean transition-colors"
+            >
+              <span className="whitespace-nowrap shrink-0">
+                Have a project in mind?
+              </span>
+              <span className="flex-1 h-[1.5px] bg-paper/35 group-hover:bg-cerulean transition-colors relative overflow-hidden">
+                <span className="absolute inset-y-0 left-0 w-1/3 bg-cerulean -translate-x-full group-hover:translate-x-[300%] transition-transform duration-700 ease-out" />
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-paper group-hover:text-cerulean whitespace-nowrap shrink-0">
+                <span>Say hello</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
           </div>
         </div>
       </div>

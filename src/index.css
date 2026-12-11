@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Archivo", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -23,6 +25,12 @@
     scroll-padding-top: 72px;
     background-color: var(--color-paper);
     color: var(--color-ink);
+  }
+
+  html.dark {
+    background-color: #0b0d0f;
+    color: var(--color-paper);
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -49,6 +57,10 @@
   :focus-visible {
     outline: 3px solid var(--color-amber);
     outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--color-cerulean);
   }
 }
 

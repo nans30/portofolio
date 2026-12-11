@@ -5,7 +5,10 @@ import { BrandIcon } from './BrandIcons';
 
 export function StackSection() {
   return (
-    <section id="stack" className="bg-ink text-paper border-b-2 border-ink">
+    <section
+      id="stack"
+      className="bg-ink text-paper border-b-2 border-ink dark:border-paper/20"
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-paper/20 items-start">

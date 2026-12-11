@@ -210,7 +210,7 @@ export function HeroRasterCanvas() {
   };
 
   return (
-    <figure className="flex flex-col h-full border-2 border-ink bg-ink">
+    <figure className="flex flex-col h-full border-2 border-ink dark:border-paper/25 bg-ink">
       <div
         ref={containerRef}
         className="relative flex-1 min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] w-full overflow-hidden"
@@ -224,11 +224,11 @@ export function HeroRasterCanvas() {
         />
       </div>
 
-      <figcaption className="border-t-2 border-ink bg-paper px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-ink">
+      <figcaption className="border-t-2 border-ink dark:border-paper/20 bg-paper dark:bg-[#141A1F] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-ink dark:text-paper/85">
         <div className="flex items-center gap-2 font-mono">
           <span>Raster Monogram</span>
           <span aria-hidden="true">·</span>
-          <span>Move pointer to disturb field</span>
+          <span className="dark:text-paper/65">Move pointer to disturb field</span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -237,10 +237,10 @@ export function HeroRasterCanvas() {
               key={option}
               type="button"
               onClick={() => setMode(option)}
-              className={`px-2.5 py-1 font-mono text-[11px] border border-ink transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-2.5 py-1 font-mono text-[11px] border transition-colors whitespace-nowrap shrink-0 ${
                 mode === option
-                  ? 'bg-ink text-cerulean'
-                  : 'bg-paper text-ink hover:bg-muted'
+                  ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean font-semibold'
+                  : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#0D1114] dark:text-paper/80 dark:border-paper/25 dark:hover:bg-[#1C2329]'
               }`}
             >
               {option.charAt(0).toUpperCase() + option.slice(1)}
@@ -250,7 +250,7 @@ export function HeroRasterCanvas() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? 'Play raster motion' : 'Pause raster motion'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[11px] border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[11px] border border-ink dark:border-paper/25 bg-paper dark:bg-[#0D1114] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-cerulean dark:hover:text-ink dark:hover:border-cerulean transition-colors whitespace-nowrap shrink-0"
           >
             {paused ? (
               <>
