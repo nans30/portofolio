@@ -63,7 +63,7 @@ export function ProjectModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-ink/80 dark:bg-black/85 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-ink/85 dark:bg-black/88"
       onClick={onClose}
     >
       <div
@@ -71,9 +71,9 @@ export function ProjectModal({
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top Modal Bar */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 bg-cerulean dark:bg-[#14222B] border-b-2 border-ink dark:border-paper/20 shrink-0">
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3 bg-cerulean dark:bg-[#141A1F] border-b-2 border-ink dark:border-paper/20 shrink-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-ink dark:text-paper/90 tabular-nums">
-            <span className="font-bold dark:text-cerulean">
+            <span className="font-bold dark:text-paper">
               {String(currentIndex + 1).padStart(2, '0')} /{' '}
               {String(totalFiltered).padStart(2, '0')}
             </span>
@@ -88,7 +88,7 @@ export function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close project detail modal"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink dark:bg-cerulean text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-cerulean hover:bg-paper hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 bg-ink dark:bg-paper text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
           >
             <span>Close</span>
             <X className="w-4 h-4" aria-hidden="true" />
@@ -98,12 +98,12 @@ export function ProjectModal({
         {/* Scrollable Content */}
         <div className="overflow-y-auto flex-1">
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-full">
-            {/* Visual Showcase Pane — Uncropped 4:3 Gallery Plate */}
+            {/* Visual Showcase Pane: Uncropped 4:3 Gallery Plate */}
             <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-ink dark:border-paper/20 bg-ink p-5 sm:p-7 flex flex-col justify-center gap-3">
               <div className="aspect-[4/3] w-full border border-paper/15 overflow-hidden bg-ink">
                 <ProjectArtwork project={project} fit="contain" />
               </div>
-              <div className="flex items-center justify-between gap-4 text-[11px] font-mono text-paper/60 tabular-nums">
+              <div className="flex items-center justify-between gap-4 text-[11px] font-mono text-paper/75 tabular-nums">
                 <span className="truncate">
                   {project.index} · {project.subtitle}
                 </span>
@@ -173,7 +173,7 @@ export function ProjectModal({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-cerulean hover:bg-cerulean hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>{project.liveLabel ?? 'Open Live Demo'}</span>
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function ProjectModal({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-paper dark:bg-[#161C22] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-ink hover:text-paper dark:hover:border-cerulean dark:hover:text-cerulean transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 min-h-[44px] bg-paper dark:bg-[#161C22] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>View on GitHub</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -194,9 +194,9 @@ export function ProjectModal({
 
                 {!project.liveUrl && !project.repoUrl && (
                   <div className="w-full flex flex-wrap items-center justify-between gap-4">
-                    <div className="inline-flex items-center gap-2 text-xs font-mono text-ink/75 dark:text-paper/70">
+                    <div className="inline-flex items-center gap-2 text-xs font-mono text-ink/80 dark:text-paper/75">
                       {project.confidential && (
-                        <Lock className="w-3.5 h-3.5 text-amber dark:text-cerulean shrink-0" aria-hidden="true" />
+                        <Lock className="w-3.5 h-3.5 text-amber dark:text-paper shrink-0" aria-hidden="true" />
                       )}
                       <span>
                         {project.confidential
@@ -207,10 +207,9 @@ export function ProjectModal({
                     <a
                       href="#contact"
                       onClick={onClose}
-                      className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-4 py-2.5 text-xs font-semibold border-2 border-ink dark:border-cerulean hover:bg-cerulean hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-4 py-2.5 text-xs font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Discuss Similar Build</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 )}
@@ -220,26 +219,26 @@ export function ProjectModal({
         </div>
 
         {/* Bottom Prev / Next Bar */}
-        <div className="px-5 sm:px-7 py-3.5 bg-muted dark:bg-[#0B0D0F] border-t-2 border-ink dark:border-paper/20 flex items-center justify-between gap-4 shrink-0">
+        <div className="px-5 sm:px-7 py-2.5 bg-muted dark:bg-[#0B0D0F] border-t-2 border-ink dark:border-paper/20 flex items-center justify-between gap-4 shrink-0">
           <button
             type="button"
             onClick={onPrevious}
             disabled={totalFiltered <= 1}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-cerulean disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-[44px] text-xs sm:text-sm font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Previous Project</span>
           </button>
 
-          <span className="hidden sm:inline text-xs font-mono text-ink/65 dark:text-paper/55">
-            Use ← / → keys to navigate · ESC to close
+          <span className="hidden sm:inline text-xs font-mono text-ink/75 dark:text-paper/75">
+            Use Left / Right keys to navigate · ESC to close
           </span>
 
           <button
             type="button"
             onClick={onNext}
             disabled={totalFiltered <= 1}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-cerulean disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-[44px] text-xs sm:text-sm font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <span>Next Project</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

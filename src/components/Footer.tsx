@@ -21,12 +21,12 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-paper/80">
+        <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-paper/85">
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="editorial-link hover:text-cerulean"
+            className="editorial-link min-h-[44px] hover:text-paper"
           >
             <span>GitHub ({PROFILE.handle})</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -34,15 +34,14 @@ export function Footer() {
 
           <a
             href={`mailto:${PROFILE.email}`}
-            className="editorial-link hover:text-cerulean"
+            className="editorial-link min-h-[44px] hover:text-paper"
           >
             <span>{PROFILE.email}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-paper/30 text-paper hover:bg-cerulean hover:text-ink hover:border-cerulean transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 border border-paper/35 text-paper hover:bg-paper hover:text-ink hover:border-paper transition-colors"
           >
             <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />

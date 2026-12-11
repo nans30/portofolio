@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import landAtlasRaw from 'world-atlas/land-110m.json';
@@ -282,6 +282,14 @@ export function InteractiveGlobeCanvas() {
 
   const [dragging, setDragging] = useState(false);
   const [activeHub, setActiveHub] = useState<HubNode['id']>('utc7');
+  const [paused, setPaused] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
   const [darkMode, setDarkMode] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
@@ -317,7 +325,6 @@ export function InteractiveGlobeCanvas() {
     let resizeRafId = 0;
     let width = 0;
     let height = 0;
-    let phase = 0;
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -380,28 +387,7 @@ export function InteractiveGlobeCanvas() {
       ctx.fill();
       ctx.restore();
 
-      // Atmospheric subtle rim halo
-      const haloGrad = ctx.createRadialGradient(
-        cx,
-        cy,
-        radius * 0.88,
-        cx,
-        cy,
-        radius * 1.1
-      );
-      if (darkMode) {
-        haloGrad.addColorStop(0, 'rgba(57, 160, 199, 0.16)');
-        haloGrad.addColorStop(1, 'rgba(57, 160, 199, 0)');
-      } else {
-        haloGrad.addColorStop(0, 'rgba(79, 146, 154, 0.10)');
-        haloGrad.addColorStop(1, 'rgba(79, 146, 154, 0)');
-      }
-      ctx.fillStyle = haloGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.1, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 3D lit sphere surface (alabaster porcelain in Light Mode, obsidian slate in Dark Mode)
+      // 3D matte lit sphere surface (alabaster in Light Mode, matte charcoal in Dark Mode)
       const sphereGrad = ctx.createRadialGradient(
         cx - radius * 0.34,
         cy - radius * 0.34,
@@ -412,15 +398,15 @@ export function InteractiveGlobeCanvas() {
       );
 
       if (darkMode) {
-        sphereGrad.addColorStop(0, '#1D2B35');
-        sphereGrad.addColorStop(0.55, '#111920');
-        sphereGrad.addColorStop(0.88, '#0B1014');
-        sphereGrad.addColorStop(1, '#070A0D');
+        sphereGrad.addColorStop(0, '#1B2024');
+        sphereGrad.addColorStop(0.58, '#121518');
+        sphereGrad.addColorStop(0.9, '#0C0E10');
+        sphereGrad.addColorStop(1, '#080A0C');
       } else {
         sphereGrad.addColorStop(0, '#FFFFFF');
-        sphereGrad.addColorStop(0.62, '#F4F6F5');
-        sphereGrad.addColorStop(0.9, '#E4E9E8');
-        sphereGrad.addColorStop(1, '#D3DCDC');
+        sphereGrad.addColorStop(0.62, '#F4F5F4');
+        sphereGrad.addColorStop(0.9, '#E6E8E7');
+        sphereGrad.addColorStop(1, '#D8DCDB');
       }
 
       ctx.beginPath();
@@ -443,8 +429,8 @@ export function InteractiveGlobeCanvas() {
       // 1. Subtle 3D graticule grid (latitude / longitude)
       ctx.lineWidth = 0.7;
       ctx.strokeStyle = darkMode
-        ? 'rgba(57, 160, 199, 0.09)'
-        : 'rgba(10, 10, 10, 0.065)';
+        ? 'rgba(255, 255, 255, 0.07)'
+        : 'rgba(10, 10, 10, 0.06)';
 
       for (let g = 0; g < GRATICULE_LINES.length; g++) {
         const line = GRATICULE_LINES[g];
@@ -479,8 +465,8 @@ export function InteractiveGlobeCanvas() {
       // 2. Subtle hairline Natural Earth coastlines for sharp continent silhouettes
       ctx.lineWidth = 0.65;
       ctx.strokeStyle = darkMode
-        ? 'rgba(57, 160, 199, 0.24)'
-        : 'rgba(10, 10, 10, 0.18)';
+        ? 'rgba(255, 255, 255, 0.16)'
+        : 'rgba(10, 10, 10, 0.16)';
 
       for (let c = 0; c < earth.coastlines.length; c++) {
         const pts = earth.coastlines[c].points;
@@ -576,7 +562,7 @@ export function InteractiveGlobeCanvas() {
         ctx.fill(bucketPaths[b]);
       }
 
-      // 4. Geodesic remote collaboration arcs with animated traveling signal pulses
+      // 4. Clean hairline geodesic arcs between remote collaboration regions (no neon pulses)
       const originVec = latLonToVec3(HUBS[0].lat, HUBS[0].lon);
 
       for (let h = 1; h < HUBS.length; h++) {
@@ -585,18 +571,13 @@ export function InteractiveGlobeCanvas() {
         ctx.beginPath();
         let started = false;
 
-        let pulsePx = 0;
-        let pulsePy = 0;
-        let pulseVisible = false;
-        const packetT = (phase * 0.45 + h * 0.31) % 1;
-
         for (let s = 0; s <= steps; s++) {
           const t = s / steps;
           const ix = originVec.x * (1 - t) + targetVec.x * t;
           const iy = originVec.y * (1 - t) + targetVec.y * t;
           const iz = originVec.z * (1 - t) + targetVec.z * t;
           const len = Math.hypot(ix, iy, iz) || 1;
-          const lift = 1 + Math.sin(t * Math.PI) * 0.16;
+          const lift = 1 + Math.sin(t * Math.PI) * 0.14;
 
           const p = rotatePoint(
             (ix / len) * lift,
@@ -617,29 +598,18 @@ export function InteractiveGlobeCanvas() {
             } else {
               ctx.lineTo(px, py);
             }
-
-            if (Math.abs(t - packetT) < 1 / steps && p.z > 0.05) {
-              pulsePx = px;
-              pulsePy = py;
-              pulseVisible = true;
-            }
           } else {
             started = false;
           }
         }
 
         ctx.strokeStyle = darkMode
-          ? 'rgba(57, 160, 199, 0.58)'
-          : 'rgba(146, 104, 20, 0.55)';
-        ctx.lineWidth = 1.25;
+          ? 'rgba(255, 255, 255, 0.26)'
+          : 'rgba(10, 10, 10, 0.26)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
         ctx.stroke();
-
-        if (pulseVisible) {
-          ctx.beginPath();
-          ctx.arc(pulsePx, pulsePy, 2.6, 0, Math.PI * 2);
-          ctx.fillStyle = darkMode ? '#FFFFFF' : '#39a0c7';
-          ctx.fill();
-        }
+        ctx.setLineDash([]);
       }
 
       // Inner spherical limb vignette for tactile 3D volume
@@ -654,7 +624,7 @@ export function InteractiveGlobeCanvas() {
       innerLimb.addColorStop(0, 'rgba(0,0,0,0)');
       innerLimb.addColorStop(
         1,
-        darkMode ? 'rgba(0, 0, 0, 0.42)' : 'rgba(10, 10, 10, 0.09)'
+        darkMode ? 'rgba(0, 0, 0, 0.36)' : 'rgba(10, 10, 10, 0.08)'
       );
       ctx.fillStyle = innerLimb;
       ctx.beginPath();
@@ -668,11 +638,11 @@ export function InteractiveGlobeCanvas() {
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.lineWidth = 1.25;
       ctx.strokeStyle = darkMode
-        ? 'rgba(255, 255, 255, 0.22)'
-        : 'rgba(10, 10, 10, 0.22)';
+        ? 'rgba(255, 255, 255, 0.2)'
+        : 'rgba(10, 10, 10, 0.2)';
       ctx.stroke();
 
-      // 5. Render hub pins + crisp architectural tag on front-facing hubs
+      // 5. Render restrained architectural pins + crisp callout tag (no pulsing rings)
       for (let h = 0; h < HUBS.length; h++) {
         const hub = HUBS[h];
         const v = latLonToVec3(hub.lat, hub.lon);
@@ -681,31 +651,18 @@ export function InteractiveGlobeCanvas() {
 
         const px = cx + p.x * radius;
         const py = cy + p.y * radius;
-        const isHighlighted = hub.primary || hub.id === activeHub;
-
-        if (isHighlighted) {
-          const ringProgress = (phase * 0.9 + h * 0.25) % 1;
-          const ringR = 5 + ringProgress * 14;
-          const ringAlpha = (1 - ringProgress) * 0.85;
-          ctx.beginPath();
-          ctx.arc(px, py, ringR, 0, Math.PI * 2);
-          ctx.strokeStyle = hub.primary
-            ? `rgba(57, 160, 199, ${ringAlpha.toFixed(2)})`
-            : `rgba(146, 104, 20, ${ringAlpha.toFixed(2)})`;
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-        }
+        const isSelected = hub.id === activeHub;
 
         ctx.beginPath();
-        ctx.arc(px, py, hub.primary ? 4.4 : 3.3, 0, Math.PI * 2);
-        ctx.fillStyle = hub.primary ? '#39a0c7' : hub.accent;
+        ctx.arc(px, py, hub.primary || isSelected ? 4.2 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = darkMode ? '#FFFFFF' : '#0A0A0A';
         ctx.fill();
         ctx.lineWidth = 1.5;
         ctx.strokeStyle = darkMode ? '#0A0A0A' : '#FFFFFF';
         ctx.stroke();
 
-        // Architectural callout label for primary UTC+7 or currently focused hub
-        if ((hub.primary || hub.id === activeHub) && p.z > 0.24) {
+        // Clean architectural label for primary or selected hub
+        if ((hub.primary || isSelected) && p.z > 0.24) {
           const tagText = hub.tagLabel;
           ctx.font = '600 10px "JetBrains Mono", monospace';
           const textW = ctx.measureText(tagText).width;
@@ -714,21 +671,24 @@ export function InteractiveGlobeCanvas() {
           const bx = Math.min(width - boxW - 8, Math.max(8, px - boxW / 2));
           const by = Math.max(8, py - 34);
 
-          // Stem tick down to pin
           ctx.beginPath();
           ctx.moveTo(px, by + boxH);
           ctx.lineTo(px, py - 5);
-          ctx.strokeStyle = hub.primary ? '#39a0c7' : hub.accent;
+          ctx.strokeStyle = darkMode
+            ? 'rgba(255,255,255,0.45)'
+            : 'rgba(10,10,10,0.45)';
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          ctx.fillStyle = darkMode ? '#0B0F13' : '#0A0A0A';
+          ctx.fillStyle = darkMode ? '#F5F6F4' : '#0A0A0A';
           ctx.fillRect(bx, by, boxW, boxH);
-          ctx.strokeStyle = hub.primary ? '#39a0c7' : hub.accent;
+          ctx.strokeStyle = darkMode
+            ? 'rgba(255,255,255,0.25)'
+            : 'rgba(10,10,10,0.8)';
           ctx.lineWidth = 1;
           ctx.strokeRect(bx, by, boxW, boxH);
 
-          ctx.fillStyle = '#FFFFFF';
+          ctx.fillStyle = darkMode ? '#0A0A0A' : '#FFFFFF';
           ctx.textBaseline = 'middle';
           ctx.fillText(tagText, bx + 8, by + boxH / 2 + 0.5);
         }
@@ -751,16 +711,12 @@ export function InteractiveGlobeCanvas() {
             targetRotRef.current = null;
             velRef.current = { y: 0.0018, x: 0 };
           }
-        } else if (!prefersReducedMotion) {
+        } else if (!prefersReducedMotion && !pausedRef.current) {
           rotRef.current.y += velRef.current.y;
           rotRef.current.x += velRef.current.x;
           velRef.current.y += (0.0018 - velRef.current.y) * 0.04;
           velRef.current.x *= 0.92;
           rotRef.current.x = Math.max(-0.82, Math.min(0.82, rotRef.current.x));
-        }
-
-        if (!prefersReducedMotion) {
-          phase += 0.012;
         }
       }
 
@@ -820,7 +776,7 @@ export function InteractiveGlobeCanvas() {
 
   return (
     <div className="flex flex-col border-2 border-ink dark:border-paper/20 bg-paper/95 dark:bg-[#0D1114] overflow-hidden">
-      <div className="px-4 py-2.5 border-b border-ink/15 dark:border-paper/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ink/75 dark:text-paper/70">
+      <div className="px-4 py-2 border-b border-ink/15 dark:border-paper/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ink/80 dark:text-paper/80">
         <span>Global Remote Reach</span>
         <div
           className="flex items-center gap-1"
@@ -834,10 +790,11 @@ export function InteractiveGlobeCanvas() {
                 key={hub.id}
                 type="button"
                 onClick={() => handleFocusHub(hub)}
-                className={`px-1.5 py-0.5 text-[10px] font-semibold border transition-colors ${
+                aria-pressed={isActive}
+                className={`min-h-[44px] sm:min-h-[30px] px-2.5 sm:px-2 text-[10px] font-semibold border transition-colors ${
                   isActive
-                    ? 'bg-ink text-paper border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean'
-                    : 'border-ink/25 dark:border-paper/20 text-ink/75 dark:text-paper/75 hover:border-ink dark:hover:border-cerulean'
+                    ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper'
+                    : 'border-ink/30 dark:border-paper/25 text-ink/80 dark:text-paper/80 hover:border-ink dark:hover:border-paper'
                 }`}
               >
                 {hub.shortLabel}
@@ -864,16 +821,37 @@ export function InteractiveGlobeCanvas() {
         />
       </div>
 
-      <div className="px-4 py-2.5 border-t border-ink/15 dark:border-paper/15 flex items-center justify-between gap-2 text-[11px] font-mono text-ink/70 dark:text-paper/65">
+      <div className="px-4 py-1.5 border-t border-ink/15 dark:border-paper/15 flex items-center justify-between gap-2 text-[11px] font-mono text-ink/75 dark:text-paper/75">
         <span>Drag globe to explore</span>
-        <button
-          type="button"
-          onClick={handleResetOrbit}
-          className="inline-flex items-center gap-1 font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-cerulean transition-colors"
-        >
-          <RotateCcw className="w-3 h-3" aria-hidden="true" />
-          <span>Reset</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Resume globe rotation' : 'Pause globe rotation'}
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[32px] px-1 font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 transition-colors"
+          >
+            {paused ? (
+              <>
+                <Play className="w-3 h-3" aria-hidden="true" />
+                <span>Play</span>
+              </>
+            ) : (
+              <>
+                <Pause className="w-3 h-3" aria-hidden="true" />
+                <span>Pause</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleResetOrbit}
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[32px] px-1 font-semibold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 transition-colors"
+          >
+            <RotateCcw className="w-3 h-3" aria-hidden="true" />
+            <span>Reset</span>
+          </button>
+        </div>
       </div>
     </div>
   );

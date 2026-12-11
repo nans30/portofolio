@@ -1,6 +1,6 @@
-import { ArrowDownRight, Check, Copy } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, PROJECTS } from '../data/portfolio';
 import { HeroRasterCanvas } from './HeroRasterCanvas';
 
 export function HeroSection() {
@@ -21,7 +21,7 @@ export function HeroSection() {
       id="top"
       className="bg-cerulean dark:bg-[#0D1419] text-ink dark:text-paper border-b-2 border-ink dark:border-paper/20 transition-colors duration-200"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-12 lg:pb-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 lg:pt-28 lg:pb-16">
         {/* Top editorial ledger row */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-ink dark:border-paper/20 text-xs font-mono">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -62,16 +62,15 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-6 py-3.5 text-sm font-semibold border-2 border-ink dark:border-cerulean hover:bg-paper hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-6 py-3.5 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                <span>Explore Selected Works</span>
-                <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                <span>View {PROJECTS.length} Projects</span>
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 bg-paper dark:bg-[#141A1F] text-ink dark:text-paper px-5 py-3.5 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-ink hover:text-cerulean dark:hover:border-cerulean dark:hover:text-cerulean transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 min-h-[44px] bg-paper dark:bg-[#141A1F] text-ink dark:text-paper px-5 py-3.5 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-ink hover:text-paper dark:hover:border-paper dark:hover:bg-paper dark:hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 {copied ? (
                   <>

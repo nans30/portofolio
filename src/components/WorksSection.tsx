@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
 import {
   CATEGORY_FILTERS,
   PortfolioProject,
@@ -93,7 +93,7 @@ export function WorksSection({
               </svg>
               <div className="mt-3 pt-2.5 border-t border-paper/20 flex items-center justify-between text-[11px] font-mono text-paper/80 tabular-nums">
                 <span>Selected Archive</span>
-                <span>2024 — 2026</span>
+                <span>2024 - 2026</span>
               </div>
             </div>
           </div>
@@ -127,9 +127,9 @@ export function WorksSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSelectCategory(filter.id)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`px-4 min-h-[44px] py-2 text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean font-semibold'
+                      ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper font-semibold'
                       : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper/85 dark:border-paper/25 dark:hover:bg-[#1B2228]'
                   }`}
                 >
@@ -139,8 +139,8 @@ export function WorksSection({
             })}
           </div>
 
-          <p className="text-xs font-mono text-ink/65 dark:text-paper/65 tabular-nums">
-            Showing {String(rangeStart).padStart(2, '0')}–
+          <p className="text-xs font-mono text-ink/70 dark:text-paper/75 tabular-nums">
+            Showing {String(rangeStart).padStart(2, '0')}-
             {String(rangeEnd).padStart(2, '0')} of{' '}
             {String(totalFilteredCount).padStart(2, '0')} works
           </p>
@@ -155,7 +155,7 @@ export function WorksSection({
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-ink dark:bg-cerulean text-paper dark:text-ink text-sm font-semibold border border-ink dark:border-cerulean hover:bg-paper hover:text-ink transition-colors"
+              className="mt-6 inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-ink dark:bg-paper text-paper dark:text-ink text-sm font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink transition-colors"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Reset Filter</span>
@@ -171,12 +171,12 @@ export function WorksSection({
                 return (
                   <article
                     key={project.id}
-                    className={`${colClass} group border border-ink dark:border-paper/20 bg-paper dark:bg-[#12161A] flex flex-col transition-colors duration-150 hover:bg-muted/45 dark:hover:bg-[#181E24] dark:hover:border-cerulean/60`}
+                    className={`${colClass} group border border-ink dark:border-paper/20 bg-paper dark:bg-[#12161A] flex flex-col transition-colors duration-150 hover:bg-muted/45 dark:hover:bg-[#181E24] dark:hover:border-paper/45`}
                   >
                     <button
                       type="button"
                       onClick={(e) => onOpenProject(project, e.currentTarget)}
-                      className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-amber dark:focus-visible:ring-cerulean"
+                      className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-3 focus-visible:ring-amber dark:focus-visible:ring-paper"
                     >
                       {/* Media Frame */}
                       <div
@@ -228,15 +228,11 @@ export function WorksSection({
                         </div>
 
                         <div className="pt-4 border-t border-ink/15 dark:border-paper/15 flex items-center justify-between gap-3">
-                          <p className="text-xs font-mono text-ink/70 dark:text-paper/65 truncate">
+                          <p className="text-xs font-mono text-ink/75 dark:text-paper/75 truncate">
                             {project.stack.slice(0, 4).join(' · ')}
                           </p>
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink dark:text-paper whitespace-nowrap shrink-0">
-                            <span>Inspect</span>
-                            <ArrowUpRight
-                              className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              aria-hidden="true"
-                            />
+                          <span className="text-xs font-semibold text-ink dark:text-paper whitespace-nowrap shrink-0 underline-offset-4 group-hover:underline">
+                            Inspect
                           </span>
                         </div>
                       </div>
@@ -252,10 +248,10 @@ export function WorksSection({
                 aria-label="Portfolio works pagination"
                 className="mt-12 pt-6 border-t-2 border-ink dark:border-paper/20 flex flex-col sm:flex-row items-center justify-between gap-4"
               >
-                <p className="font-mono text-xs text-ink/70 dark:text-paper/65 tabular-nums">
+                <p className="font-mono text-xs text-ink/75 dark:text-paper/75 tabular-nums">
                   Page {String(currentPage).padStart(2, '0')} of{' '}
                   {String(totalPages).padStart(2, '0')} · Showing{' '}
-                  {String(rangeStart).padStart(2, '0')}–
+                  {String(rangeStart).padStart(2, '0')}-
                   {String(rangeEnd).padStart(2, '0')} of{' '}
                   {String(totalFilteredCount).padStart(2, '0')}
                 </p>
@@ -265,7 +261,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean dark:hover:bg-cerulean dark:hover:text-ink dark:hover:border-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     <span>Previous</span>
@@ -284,7 +280,7 @@ export function WorksSection({
                           aria-current={isCurrent ? 'page' : undefined}
                           className={`min-w-[44px] h-11 px-3 border font-mono text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
                             isCurrent
-                              ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean'
+                              ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper'
                               : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper dark:border-paper/25 dark:hover:bg-[#1B2228]'
                           }`}
                         >
@@ -298,7 +294,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-cerulean dark:hover:bg-cerulean dark:hover:text-ink dark:hover:border-cerulean disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 h-11 px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

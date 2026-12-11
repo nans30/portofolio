@@ -166,7 +166,7 @@ export function ContactSection() {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-cerulean hover:bg-cerulean hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>Open in Mail App</span>
@@ -174,7 +174,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-2 bg-paper dark:bg-[#151B20] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-muted dark:hover:border-cerulean transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[44px] bg-paper dark:bg-[#151B20] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-muted dark:hover:border-paper transition-colors"
                   >
                     <span>Write Another Note</span>
                   </button>
@@ -184,8 +184,8 @@ export function ContactSection() {
               <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
                 {/* Interactive Inquiry Topic Selector */}
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink/65 dark:text-paper/60 mb-2.5">
-                    Select Inquiry Type
+                  <p className="font-mono text-xs font-semibold text-ink/80 dark:text-paper/80 mb-2.5">
+                    Inquiry type
                   </p>
                   <div
                     role="radiogroup"
@@ -201,10 +201,10 @@ export function ContactSection() {
                           role="radio"
                           aria-checked={active}
                           onClick={() => setTopic(item.id)}
-                          className={`px-3.5 py-2 text-xs font-mono font-semibold border transition-colors whitespace-nowrap ${
+                          className={`px-3.5 min-h-[44px] py-2 text-xs font-mono font-semibold border transition-colors whitespace-nowrap ${
                             active
-                              ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean'
-                              : 'bg-paper text-ink border-ink/40 hover:border-ink dark:bg-[#141A1F] dark:text-paper/80 dark:border-paper/25 dark:hover:border-cerulean'
+                              ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper'
+                              : 'bg-paper text-ink border-ink/40 hover:border-ink dark:bg-[#141A1F] dark:text-paper/85 dark:border-paper/25 dark:hover:border-paper'
                           }`}
                         >
                           {item.label}
@@ -233,7 +233,7 @@ export function ContactSection() {
                         if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                       }}
                       placeholder="Alex Morgan"
-                      className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/30 dark:border-paper/25 placeholder:text-ink/40 dark:placeholder:text-paper/35 focus:border-ink dark:focus:border-cerulean focus:outline-none transition-colors"
+                      className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/35 dark:border-paper/30 placeholder:text-ink/55 dark:placeholder:text-paper/55 focus:border-ink dark:focus:border-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber dark:focus-visible:outline-paper transition-colors"
                       aria-invalid={Boolean(errors.name)}
                     />
                     {errors.name && (
@@ -259,7 +259,7 @@ export function ContactSection() {
                         if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                       }}
                       placeholder="you@company.com"
-                      className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/30 dark:border-paper/25 placeholder:text-ink/40 dark:placeholder:text-paper/35 focus:border-ink dark:focus:border-cerulean focus:outline-none transition-colors"
+                      className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/35 dark:border-paper/30 placeholder:text-ink/55 dark:placeholder:text-paper/55 focus:border-ink dark:focus:border-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber dark:focus-visible:outline-paper transition-colors"
                       aria-invalid={Boolean(errors.email)}
                     />
                     {errors.email && (
@@ -286,7 +286,7 @@ export function ContactSection() {
                       if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                     }}
                     placeholder={activeTopic.placeholder}
-                    className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/30 dark:border-paper/25 placeholder:text-ink/40 dark:placeholder:text-paper/35 focus:border-ink dark:focus:border-cerulean focus:outline-none resize-y transition-colors"
+                    className="w-full py-2.5 text-sm bg-transparent text-ink dark:text-paper border-0 border-b-2 border-ink/35 dark:border-paper/30 placeholder:text-ink/55 dark:placeholder:text-paper/55 focus:border-ink dark:focus:border-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber dark:focus-visible:outline-paper resize-y transition-colors"
                     aria-invalid={Boolean(errors.message)}
                   />
                   {errors.message && (
@@ -299,29 +299,15 @@ export function ContactSection() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 bg-ink dark:bg-cerulean text-paper dark:text-ink px-6 py-3.5 text-sm font-semibold border-2 border-ink dark:border-cerulean hover:bg-cerulean hover:text-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors duration-150 whitespace-nowrap"
+                    className="inline-flex items-center gap-2 min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-6 py-3.5 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors duration-150 whitespace-nowrap"
                   >
                     <span>Prepare Message</span>
                     <Send className="w-4 h-4" aria-hidden="true" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono font-semibold border border-ink dark:border-paper/30 bg-muted/60 dark:bg-[#141A1F] text-ink dark:text-paper hover:bg-ink hover:text-cerulean dark:hover:border-cerulean dark:hover:text-cerulean transition-colors whitespace-nowrap"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Copied {PROFILE.email}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{PROFILE.email}</span>
-                      </>
-                    )}
-                  </button>
+                  <p className="text-xs font-mono text-ink/75 dark:text-paper/75">
+                    Opens your email client pre-addressed to {PROFILE.email}
+                  </p>
                 </div>
               </form>
             )}
@@ -334,12 +320,12 @@ export function ContactSection() {
             <div className="border-2 border-ink dark:border-paper/20 bg-paper/95 dark:bg-[#0D1114] divide-y divide-ink/15 dark:divide-paper/15">
               <div className="px-5 py-4 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-ink/65 dark:text-paper/60">
+                  <p className="font-mono text-[11px] text-ink/75 dark:text-paper/75">
                     Direct Email
                   </p>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="mt-0.5 block font-display text-sm sm:text-base font-bold text-ink dark:text-paper hover:text-amber dark:hover:text-cerulean truncate transition-colors"
+                    className="mt-0.5 block font-display text-sm sm:text-base font-bold text-ink dark:text-paper hover:text-amber dark:hover:text-paper/75 truncate transition-colors"
                   >
                     {PROFILE.email}
                   </a>
@@ -347,7 +333,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-ink dark:border-paper/25 bg-paper dark:bg-[#141A1F] text-ink dark:text-paper text-xs font-semibold hover:bg-ink hover:text-cerulean dark:hover:bg-cerulean dark:hover:text-ink transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 border border-ink dark:border-paper/30 bg-paper dark:bg-[#141A1F] text-ink dark:text-paper text-xs font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedEmail ? (
                     <>
@@ -365,7 +351,7 @@ export function ContactSection() {
 
               <div className="px-5 py-4 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-ink/65 dark:text-paper/60">
+                  <p className="font-mono text-[11px] text-ink/75 dark:text-paper/75">
                     GitHub Repositories
                   </p>
                   <p className="mt-0.5 font-mono text-sm font-semibold text-ink dark:text-paper truncate">
@@ -376,7 +362,7 @@ export function ContactSection() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-ink dark:bg-cerulean text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-cerulean hover:bg-paper hover:text-ink dark:hover:bg-paper dark:hover:text-ink transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 bg-ink dark:bg-paper text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

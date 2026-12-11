@@ -6,20 +6,22 @@ import { BrandIcon } from './BrandIcons';
 export function StackSection() {
   return (
     <section
-      id="stack"
+      id="skills"
       className="bg-ink text-paper border-b-2 border-ink dark:border-paper/20"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-paper/20 items-start">
           <div className="lg:col-span-4 space-y-4">
-            <p className="font-mono text-xs text-cerulean">(Technical Stack)</p>
+            <p className="font-mono text-xs text-cerulean">(Core Skills)</p>
 
             <figure className="border border-paper/25 bg-ink-subtle overflow-hidden">
               <div className="aspect-[4/3] w-full overflow-hidden bg-ink">
                 <img
                   src={editorialStackLayers}
                   alt="Modular architectural geometric blocks representing layered frontend and backend engineering systems"
+                  width={800}
+                  height={600}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -37,7 +39,7 @@ export function StackSection() {
               Core tools, languages, and learning path.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-paper/75 max-w-[62ch] tracking-[0.005em]">
-              A practical stack shaped by shipping real applications—balancing
+              A practical skill set shaped by shipping real applications, balancing
               typed React &amp; Next.js frontends, Laravel backends, UI/UX
               design in Figma, and cross-platform Flutter builds.
             </p>
@@ -100,14 +102,16 @@ export function StackSection() {
                 <img
                   src={editorialTimelineCraft}
                   alt="Three ascending obsidian and brass architectural plinths symbolizing engineering progression from 2023 to 2026"
+                  width={800}
+                  height={600}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="border-t border-paper/20 px-3.5 py-2.5 flex items-center justify-between text-[11px] font-mono text-paper/70">
-                <span>Progression · 2023 — 2026</span>
-                <span className="tabular-nums text-cerulean">03</span>
+              <figcaption className="border-t border-paper/20 px-3.5 py-2.5 flex items-center justify-between text-[11px] font-mono text-paper/75">
+                <span>Progression · 2023 - 2026</span>
+                <span className="tabular-nums text-paper/90">03</span>
               </figcaption>
             </figure>
           </div>

@@ -23,7 +23,9 @@ export function ProjectArtwork({
       <div className={`relative w-full h-full overflow-hidden bg-ink ${className}`}>
         <img
           src={project.coverImage}
-          alt={`${project.title} — ${project.subtitle}`}
+          alt={`${project.title}: ${project.subtitle}`}
+          width={800}
+          height={600}
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgError(true)}

@@ -103,7 +103,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/nans30',
   portraitUrl: '/assets/aistudio/me_4588c4bb.jpeg',
   aboutLead:
-    'Building crisp digital products across Laravel, React, TypeScript, Next.js, and Three.js—turning complex operational and product needs into reliable software.',
+    'Building crisp digital products across Laravel, React, TypeScript, Next.js, and Three.js, turning complex operational and product needs into reliable software.',
   aboutParagraphOne:
     'For over two years I have focused on front-end and full-stack web engineering, delivering both private production systems (GovTech, HealthTech SIMRS, retail POS, export platforms) and open-source typed web applications.',
   aboutParagraphTwo:
@@ -184,7 +184,7 @@ export const PROJECTS: PortfolioProject[] = [
     tagline:
       'Offline-first Japanese study studio (JLPT N4 & N3) combining React 19 UI craft, Go Clean Architecture, Faster-Whisper SSE transcription, and one-click sentence mining.',
     overview:
-      'An offline-first Japanese language study platform (JLPT N4 & N3) powered by a Go Clean Architecture backend and React 19 frontend built in frontend collaboration by @nans30. Features real-time SSE Japanese video/audio-to-text transcription via Faster-Whisper—turning raw Japanese dialogue into timestamped transcripts, N5/N4/N3 vocabulary breakdowns, .srt subtitles, and one-click sentence mining with original .wav audio.',
+      'An offline-first Japanese language study platform (JLPT N4 & N3) powered by a Go Clean Architecture backend and React 19 frontend built in frontend collaboration by @nans30. Features real-time SSE Japanese video/audio-to-text transcription via Faster-Whisper, turning raw Japanese dialogue into timestamped transcripts, N5/N4/N3 vocabulary breakdowns, .srt subtitles, and one-click sentence mining with original .wav audio.',
     role: 'Frontend & UI/UX Collaborator',
     highlights: [
       'Real-Time Japanese Video/Audio-to-Text Transcription via Faster-Whisper & SSE Streaming.',
@@ -309,7 +309,7 @@ export const PROJECTS: PortfolioProject[] = [
     tagline:
       'Collaborative 3-person UI/UX competition mobile app (Tracksh) mapping nearby recycling drop-off points from research to clickable prototype in 14 days.',
     overview:
-      'Tracksh is a team competition mobile UI/UX product designed by three collaborators in two weeks—combining live recycling drop-off mapping, capacity indicators, pickup officer access, and a unified Figma component system.',
+      'Tracksh is a team competition mobile UI/UX product designed by three collaborators in two weeks, combining live recycling drop-off mapping, capacity indicators, pickup officer access, and a unified Figma component system.',
     role: 'UI/UX Designer (3-Person Team)',
     highlights: [
       'Completed full discovery, wireframing, visual system, and clickable mobile flows in 14 days.',
@@ -342,7 +342,7 @@ export const PROJECTS: PortfolioProject[] = [
     tagline:
       'Asynchronous JavaScript and external REST API web application built around ingredient search, meal discovery, and recipe cards.',
     overview:
-      'Food Explorer marked an early breakthrough into asynchronous browser programming—fetching, filtering, and rendering live culinary records by ingredient using vanilla JavaScript, HTML, and CSS.',
+      'Food Explorer marked an early breakthrough into asynchronous browser programming: fetching, filtering, and rendering live culinary records by ingredient using vanilla JavaScript, HTML, and CSS.',
     role: 'Front-End Developer',
     highlights: [
       'Direct REST API consumption and dynamic DOM rendering with zero framework overhead.',
@@ -537,7 +537,7 @@ export const PROJECTS: PortfolioProject[] = [
     tagline:
       'Offline-first Flutter mobile notes application supporting rich-text & Markdown editing, voice memo waveforms, image attachments, and biometric local lock.',
     overview:
-      'Engineered with Flutter, Dart, and local SQLite persistence (sqflite), Notes Studio turns everyday note-taking into a rich multimedia journal—combining Flutter Quill formatting, Markdown rendering, audio recording with waveform playback, photo attachments, and device biometric authentication.',
+      'Engineered with Flutter, Dart, and local SQLite persistence (sqflite), Notes Studio turns everyday note-taking into a rich multimedia journal, combining Flutter Quill formatting, Markdown rendering, audio recording with waveform playback, photo attachments, and device biometric authentication.',
     role: 'Mobile Developer',
     highlights: [
       'Offline SQLite storage (sqflite) keeping notes, checklists, and media paths fast with zero network dependency.',

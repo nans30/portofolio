@@ -237,10 +237,11 @@ export function HeroRasterCanvas() {
               key={option}
               type="button"
               onClick={() => setMode(option)}
-              className={`px-2.5 py-1 font-mono text-[11px] border transition-colors whitespace-nowrap shrink-0 ${
+              aria-pressed={mode === option}
+              className={`min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-mono text-[11px] border transition-colors whitespace-nowrap shrink-0 ${
                 mode === option
-                  ? 'bg-ink text-cerulean border-ink dark:bg-cerulean dark:text-ink dark:border-cerulean font-semibold'
-                  : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#0D1114] dark:text-paper/80 dark:border-paper/25 dark:hover:bg-[#1C2329]'
+                  ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper font-semibold'
+                  : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#0D1114] dark:text-paper/85 dark:border-paper/25 dark:hover:bg-[#1C2329]'
               }`}
             >
               {option.charAt(0).toUpperCase() + option.slice(1)}
@@ -250,7 +251,7 @@ export function HeroRasterCanvas() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? 'Play raster motion' : 'Pause raster motion'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[11px] border border-ink dark:border-paper/25 bg-paper dark:bg-[#0D1114] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-cerulean dark:hover:text-ink dark:hover:border-cerulean transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-mono text-[11px] border border-ink dark:border-paper/25 bg-paper dark:bg-[#0D1114] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
           >
             {paused ? (
               <>
