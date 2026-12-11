@@ -75,31 +75,26 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   const isDark = theme === 'dark';
 
-  const capsuleSurface =
-    'bg-paper/95 dark:bg-[#11171C]/95 backdrop-blur-md border border-ink/12 dark:border-paper/15 shadow-[0_8px_28px_rgba(10,10,10,0.12)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.48)] transition-colors duration-200';
-
   return (
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-none pt-3.5 sm:pt-5 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3">
-        {/* Left floating capsule: monogram emblem only */}
+        {/* Left floating liquid-glass capsule: monogram emblem only */}
         <a
           href="#top"
           aria-label={`${PROFILE.shortName} - Back to top`}
           title={PROFILE.shortName}
-          className={`pointer-events-auto hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper hover:scale-105 transition-transform duration-150 shrink-0 ${capsuleSurface}`}
+          className="liquid-glass liquid-glass-interactive pointer-events-auto hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper hover:scale-[1.04] active:scale-[0.97] shrink-0"
         >
-          <span className="w-8 h-8 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
+          <span className="relative z-10 w-8 h-8 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
             <BrandEmblem />
           </span>
         </a>
 
-        {/* Center floating capsule: primary navigation links */}
-        <div
-          className={`pointer-events-auto hidden md:flex items-center rounded-full px-6 py-2.5 ${capsuleSurface}`}
-        >
+        {/* Center floating liquid-glass capsule: primary navigation links */}
+        <div className="liquid-glass pointer-events-auto hidden md:flex items-center rounded-full px-2 py-1.5">
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-5 lg:gap-7 text-[13.5px] font-medium text-ink/80 dark:text-paper/75"
+            className="relative z-10 flex items-center gap-1 lg:gap-1.5 text-[13.5px] font-medium text-ink/85 dark:text-paper/80"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -107,35 +102,40 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`whitespace-nowrap shrink-0 py-0.5 transition-colors duration-150 ${
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full transition-colors duration-150 ${
                     isActive
-                      ? 'text-ink dark:text-paper font-semibold'
-                      : 'hover:text-ink dark:hover:text-paper'
+                      ? 'bg-ink/[0.09] dark:bg-paper/[0.15] text-ink dark:text-paper font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                      : 'hover:bg-ink/[0.05] dark:hover:bg-paper/[0.08] hover:text-ink dark:hover:text-paper'
                   }`}
                 >
                   {link.label}
                 </a>
               );
             })}
+            <span
+              aria-hidden="true"
+              className="mx-1 h-4 w-px bg-ink/15 dark:bg-paper/20 shrink-0"
+            />
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-0.5 hover:text-ink dark:hover:text-paper transition-colors duration-150"
+              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full hover:bg-ink/[0.05] dark:hover:bg-paper/[0.08] hover:text-ink dark:hover:text-paper transition-colors duration-150"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
             </a>
           </nav>
         </div>
 
-        {/* Right floating cluster: Get in touch CTA + circular theme toggle */}
+        {/* Right floating liquid-glass cluster: Get in touch CTA + circular theme toggle */}
         <div className="pointer-events-auto hidden md:flex items-center gap-2 shrink-0">
           <a
             href="#contact"
-            className={`inline-flex items-center rounded-full px-5 py-2.5 text-[13px] font-semibold tracking-tight text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink ${capsuleSurface}`}
+            className="liquid-glass liquid-glass-interactive inline-flex items-center rounded-full px-5 h-11 text-[13px] font-semibold tracking-tight text-ink dark:text-paper active:scale-[0.97]"
           >
-            <span className="whitespace-nowrap">Get in touch</span>
+            <span className="relative z-10 whitespace-nowrap">Get in touch</span>
           </a>
 
           <button
@@ -143,24 +143,24 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className={`inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink shrink-0 ${capsuleSurface}`}
+            className="liquid-glass liquid-glass-interactive inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper active:scale-[0.97] shrink-0"
           >
-            {isDark ? (
-              <Sun className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Moon className="w-4 h-4" aria-hidden="true" />
-            )}
+            <span className="relative z-10 flex items-center justify-center">
+              {isDark ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
+            </span>
           </button>
         </div>
 
-        {/* Mobile floating capsule bar */}
-        <div
-          className={`pointer-events-auto md:hidden w-full flex items-center justify-between gap-2 rounded-full p-1.5 ${capsuleSurface}`}
-        >
+        {/* Mobile floating liquid-glass bar */}
+        <div className="liquid-glass pointer-events-auto md:hidden w-full flex items-center justify-between gap-2 rounded-full p-1.5">
           <a
             href="#top"
             aria-label={`${PROFILE.shortName} - Back to top`}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full"
+            className="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full"
             onClick={() => setMobileOpen(false)}
           >
             <span className="w-9 h-9 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
@@ -168,12 +168,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             </span>
           </a>
 
-          <div className="flex items-center gap-1.5">
+          <div className="relative z-10 flex items-center gap-1.5">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 dark:border-paper/15 text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 dark:border-paper/20 bg-paper/45 dark:bg-paper/[0.06] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors"
             >
               {isDark ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
@@ -196,23 +196,31 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile floating dropdown sheet */}
+      {/* Mobile floating liquid-glass sheet */}
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className={`pointer-events-auto md:hidden mt-2.5 rounded-3xl p-5 ${capsuleSurface}`}
+          className="liquid-glass liquid-glass-sheet pointer-events-auto md:hidden mt-2.5 rounded-3xl p-5"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="font-display text-lg font-semibold text-ink dark:text-paper min-h-[44px] py-2 px-2 rounded-xl hover:bg-ink/5 dark:hover:bg-paper/5 flex items-center justify-between"
-              >
-                <span>{link.label}</span>
-              </a>
-            ))}
+          <nav aria-label="Mobile navigation" className="relative z-10 flex flex-col gap-1.5">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`font-display text-lg font-semibold text-ink dark:text-paper min-h-[44px] py-2 px-3 rounded-xl flex items-center justify-between transition-colors ${
+                    isActive
+                      ? 'bg-ink/[0.08] dark:bg-paper/[0.14]'
+                      : 'hover:bg-ink/[0.05] dark:hover:bg-paper/[0.08]'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
 
             <a
               href="#contact"
