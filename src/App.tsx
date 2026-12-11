@@ -81,9 +81,16 @@ export default function App() {
   const handleOpenProject = useCallback(
     (project: PortfolioProject, triggerEl: HTMLElement | null) => {
       lastTriggerRef.current = triggerEl;
+      if (
+        activeCategory !== 'all' &&
+        project.category !== activeCategory
+      ) {
+        setActiveCategory('all');
+        setCurrentPage(1);
+      }
       setSelectedProjectId(project.id);
     },
-    []
+    [activeCategory]
   );
 
   const handleCloseModal = useCallback(() => {
@@ -113,7 +120,7 @@ export default function App() {
       <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
       <main className="flex-1">
-        <HeroSection />
+        <HeroSection onOpenProject={handleOpenProject} />
 
         <AboutSection />
 

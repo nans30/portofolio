@@ -1,9 +1,16 @@
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
-import { PROFILE, PROJECTS } from '../data/portfolio';
-import { HeroRasterCanvas } from './HeroRasterCanvas';
+import { PortfolioProject, PROFILE, PROJECTS } from '../data/portfolio';
+import { HeroSpatialShowcase } from './HeroSpatialShowcase';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenProject: (
+    project: PortfolioProject,
+    triggerEl: HTMLElement | null
+  ) => void;
+}
+
+export function HeroSection({ onOpenProject }: HeroSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -88,7 +95,7 @@ export function HeroSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <HeroRasterCanvas />
+            <HeroSpatialShowcase onOpenProject={onOpenProject} />
           </div>
         </div>
       </div>
