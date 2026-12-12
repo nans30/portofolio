@@ -700,7 +700,7 @@ export function PixelPortraitCanvas({
   return (
     <figure
       ref={containerRef}
-      className="border-2 border-ink dark:border-paper/25 bg-ink overflow-hidden"
+      className="rounded-2xl border-2 border-ink dark:border-paper/25 bg-ink overflow-hidden"
     >
       <div
         onDragOver={(e) => {
@@ -764,10 +764,10 @@ export function PixelPortraitCanvas({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(option.id)}
-                className={`min-h-[44px] sm:min-h-[30px] px-1.5 text-[10px] font-semibold border transition-colors ${
+                className={`min-h-[44px] sm:min-h-[30px] px-1.5 rounded-lg text-[10px] font-semibold border transition-colors ${
                   active
                     ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper'
-                    : 'border-ink/30 dark:border-paper/25 text-ink/80 dark:text-paper/80 hover:border-ink dark:hover:border-paper'
+                    : 'border-ink/25 dark:border-paper/25 text-ink/80 dark:text-paper/80 hover:border-ink dark:hover:border-paper'
                 }`}
               >
                 {option.label}
@@ -792,7 +792,7 @@ export function PixelPortraitCanvas({
               onClick={handleReset}
               aria-label="Reset portrait to default"
               title="Reset portrait"
-              className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2 border border-ink/30 dark:border-paper/25 hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors"
+              className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 rounded-lg border border-ink/25 dark:border-paper/25 hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors"
             >
               <RotateCcw className="w-3 h-3" aria-hidden="true" />
               <span className="text-[10px] font-semibold">Reset</span>

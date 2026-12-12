@@ -27,6 +27,7 @@ export function ProjectModal({
   onPrevious,
   onNext,
 }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -46,6 +47,26 @@ export function ProjectModal({
       } else if (event.key === 'ArrowRight' && totalFiltered > 1) {
         event.preventDefault();
         onNext();
+      } else if (event.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey) {
+          if (!active || active === first || !dialogRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -67,7 +88,8 @@ export function ProjectModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-6xl max-h-[92vh] bg-paper dark:bg-[#101418] text-ink dark:text-paper border-2 border-ink dark:border-paper/25 flex flex-col overflow-hidden"
+        ref={dialogRef}
+        className="relative w-full max-w-6xl max-h-[92vh] rounded-3xl bg-paper dark:bg-[#101418] text-ink dark:text-paper border-2 border-ink dark:border-paper/25 flex flex-col overflow-hidden"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top Modal Bar */}
@@ -88,7 +110,7 @@ export function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close project detail modal"
-            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 bg-ink dark:bg-paper text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-ink dark:bg-paper text-paper dark:text-ink text-xs font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
           >
             <span>Close</span>
             <X className="w-4 h-4" aria-hidden="true" />
@@ -100,7 +122,7 @@ export function ProjectModal({
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-full">
             {/* Visual Showcase Pane: Uncropped 4:3 Gallery Plate */}
             <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-ink dark:border-paper/20 bg-ink p-5 sm:p-7 flex flex-col justify-center gap-3">
-              <div className="aspect-[4/3] w-full border border-paper/15 overflow-hidden bg-ink">
+              <div className="aspect-[4/3] w-full rounded-2xl border border-paper/15 overflow-hidden bg-ink">
                 <ProjectArtwork project={project} fit="contain" />
               </div>
               <div className="flex items-center justify-between gap-4 text-[11px] font-mono text-paper/75 tabular-nums">
@@ -167,13 +189,13 @@ export function ProjectModal({
               </div>
 
               {/* Action Buttons / NDA Confidentiality Notice */}
-              <div className="pt-4 border-t border-ink dark:border-paper/20 flex flex-wrap items-center gap-3">
+              <div className="pt-4 border-t border-ink/20 dark:border-paper/20 flex flex-wrap items-center gap-3">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 min-h-[44px] rounded-xl bg-ink dark:bg-paper text-paper dark:text-ink px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>{project.liveLabel ?? 'Open Live Demo'}</span>
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -185,7 +207,7 @@ export function ProjectModal({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[44px] bg-paper dark:bg-[#161C22] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 min-h-[44px] rounded-xl bg-paper dark:bg-[#161C22] text-ink dark:text-paper px-5 py-3 text-sm font-semibold border-2 border-ink/25 dark:border-paper/30 hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>View on GitHub</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -207,7 +229,7 @@ export function ProjectModal({
                     <a
                       href="#contact"
                       onClick={onClose}
-                      className="inline-flex items-center justify-center min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-4 py-2.5 text-xs font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-ink dark:bg-paper text-paper dark:text-ink px-4 py-2.5 text-xs font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Discuss Similar Build</span>
                     </a>

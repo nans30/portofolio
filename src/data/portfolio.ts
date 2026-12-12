@@ -101,7 +101,7 @@ export const PROFILE = {
   headline: 'Interfaces, full-stack systems, and spatial web craft.',
   email: 'adnanreno412@gmail.com',
   githubUrl: 'https://github.com/nans30',
-  portraitUrl: '/assets/aistudio/me_4588c4bb.jpeg',
+  portraitUrl: '/images/portrait-adnan.jpg',
   aboutLead:
     'Building crisp digital products across Laravel, React, TypeScript, Next.js, and Three.js, turning complex operational and product needs into reliable software.',
   aboutParagraphOne:
@@ -169,7 +169,7 @@ export const PROJECTS: PortfolioProject[] = [
     confidential: true,
     impactNote: '100+ Farmers · Global Market',
     featured: true,
-    coverImage: '/assets/aistudio/image_2614712b.png',
+    coverImage: '/images/cover-warisan-wangsa.jpg',
   },
   {
     id: 'jlpt-design',
@@ -204,7 +204,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     impactNote: 'React 19 + Go · Offline-First Studio',
     featured: true,
-    coverImage: '/assets/aistudio/image_ea7182ae.png',
+    coverImage: '/images/cover-jlpt-design.jpg',
   },
   {
     id: 'pos-3d',

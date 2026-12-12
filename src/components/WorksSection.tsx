@@ -74,7 +74,7 @@ export function WorksSection({
               </p>
             </div>
 
-            <div className="border-2 border-ink dark:border-paper/25 bg-ink p-4 text-paper">
+            <div className="rounded-2xl border-2 border-ink dark:border-paper/25 bg-ink p-4 text-paper overflow-hidden">
               <svg
                 viewBox="0 0 320 88"
                 aria-hidden="true"
@@ -127,10 +127,10 @@ export function WorksSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSelectCategory(filter.id)}
-                  className={`px-3 sm:px-4 min-h-[44px] py-2 text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 sm:px-4 min-h-[44px] py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper font-semibold'
-                      : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper/85 dark:border-paper/25 dark:hover:bg-[#1B2228]'
+                      : 'bg-paper text-ink border-ink/25 hover:border-ink dark:bg-[#12161A] dark:text-paper/85 dark:border-paper/20 dark:hover:border-paper/50 dark:hover:bg-[#1B2228]'
                   }`}
                 >
                   {filter.label}
@@ -155,7 +155,7 @@ export function WorksSection({
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="mt-6 inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-ink dark:bg-paper text-paper dark:text-ink text-sm font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink transition-colors"
+              className="mt-6 inline-flex items-center gap-2 min-h-[44px] rounded-xl px-5 py-2.5 bg-ink dark:bg-paper text-paper dark:text-ink text-sm font-semibold border border-ink dark:border-paper hover:bg-paper hover:text-ink transition-colors"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Reset Filter</span>
@@ -171,16 +171,16 @@ export function WorksSection({
                 return (
                   <article
                     key={project.id}
-                    className={`${colClass} group border border-ink dark:border-paper/20 bg-paper dark:bg-[#12161A] flex flex-col transition-colors duration-150 hover:bg-muted/45 dark:hover:bg-[#181E24] dark:hover:border-paper/45`}
+                    className={`${colClass} group rounded-2xl overflow-hidden border border-ink/20 dark:border-paper/20 bg-paper dark:bg-[#12161A] flex flex-col transition-colors duration-150 hover:border-ink/55 hover:bg-muted/45 dark:hover:bg-[#181E24] dark:hover:border-paper/45`}
                   >
                     <button
                       type="button"
                       onClick={(e) => onOpenProject(project, e.currentTarget)}
-                      className="text-left flex flex-col h-full w-full focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-3 focus-visible:ring-amber dark:focus-visible:ring-paper"
+                      className="text-left flex flex-col h-full w-full rounded-2xl focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-3 focus-visible:ring-amber dark:focus-visible:ring-paper"
                     >
                       {/* Media Frame */}
                       <div
-                        className={`w-full border-b border-ink dark:border-paper/20 overflow-hidden ${
+                        className={`w-full border-b border-ink/15 dark:border-paper/15 overflow-hidden ${
                           isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'
                         }`}
                       >
@@ -261,7 +261,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 h-11 px-3.5 sm:px-4 rounded-xl border border-ink/25 dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink disabled:hover:border-ink/25 dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     <span>Previous</span>
@@ -278,10 +278,10 @@ export function WorksSection({
                           onClick={() => handleGoToPage(pageNum)}
                           aria-label={`Go to page ${pageNum}`}
                           aria-current={isCurrent ? 'page' : undefined}
-                          className={`min-w-[44px] h-11 px-3 border font-mono text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
+                          className={`min-w-[44px] h-11 px-3 rounded-xl border font-mono text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
                             isCurrent
                               ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper'
-                              : 'bg-paper text-ink border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper dark:border-paper/25 dark:hover:bg-[#1B2228]'
+                              : 'bg-paper text-ink border-ink/25 hover:border-ink hover:bg-muted dark:bg-[#12161A] dark:text-paper dark:border-paper/25 dark:hover:border-paper/55 dark:hover:bg-[#1B2228]'
                           }`}
                         >
                           {String(pageNum).padStart(2, '0')}
@@ -294,7 +294,7 @@ export function WorksSection({
                     type="button"
                     onClick={() => handleGoToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-4 border border-ink dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 h-11 px-3.5 sm:px-4 rounded-xl border border-ink/25 dark:border-paper/25 bg-paper dark:bg-[#12161A] text-ink dark:text-paper text-xs sm:text-sm font-semibold hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper disabled:opacity-35 disabled:hover:bg-paper disabled:hover:text-ink disabled:hover:border-ink/25 dark:disabled:hover:bg-[#12161A] dark:disabled:hover:text-paper dark:disabled:hover:border-paper/25 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

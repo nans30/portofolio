@@ -1,7 +1,11 @@
-import { Check, Copy } from 'lucide-react';
-import { useState } from 'react';
-import { PortfolioProject, PROFILE, PROJECTS } from '../data/portfolio';
-import { HeroSpatialShowcase } from './HeroSpatialShowcase';
+import { lazy, Suspense } from 'react';
+import { PortfolioProject, PROFILE } from '../data/portfolio';
+
+const LazyHeroSpatialShowcase = lazy(() =>
+  import('./HeroSpatialShowcase').then((mod) => ({
+    default: mod.HeroSpatialShowcase,
+  }))
+);
 
 interface HeroSectionProps {
   onOpenProject: (
@@ -11,18 +15,6 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenProject }: HeroSectionProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
-  };
-
   return (
     <section
       id="top"
@@ -69,33 +61,33 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#work"
-                className="inline-flex items-center justify-center min-h-[44px] bg-ink dark:bg-paper text-paper dark:text-ink px-6 py-3.5 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[46px] rounded-xl bg-ink dark:bg-paper text-paper dark:text-ink px-6 py-3 text-sm font-semibold border-2 border-ink dark:border-paper hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                <span>View {PROJECTS.length} Projects</span>
+                <span>View Portfolio</span>
               </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 min-h-[44px] bg-paper dark:bg-[#141A1F] text-ink dark:text-paper px-5 py-3.5 text-sm font-semibold border-2 border-ink dark:border-paper/30 hover:bg-ink hover:text-paper dark:hover:border-paper dark:hover:bg-paper dark:hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4" aria-hidden="true" />
-                    <span>Email Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <HeroSpatialShowcase onOpenProject={onOpenProject} />
+            <Suspense
+              fallback={
+                <div className="w-full h-full flex flex-col justify-between gap-4">
+                  <div className="relative flex-1 min-h-[290px] sm:min-h-[340px] lg:min-h-[380px] w-full flex items-center justify-center p-2">
+                    <img
+                      src="/images/cover-warisan-wangsa.jpg"
+                      alt="Warisan Wangsa featured project preview"
+                      width={1200}
+                      height={598}
+                      fetchPriority="high"
+                      className="w-full max-w-md aspect-[4/3] object-cover rounded-2xl border-2 border-ink dark:border-paper/25 shadow-[0_18px_36px_rgba(10,10,10,0.22)]"
+                    />
+                  </div>
+                  <div className="rounded-2xl border border-ink/20 dark:border-paper/20 bg-paper/95 dark:bg-[#13191F] px-4 py-3 h-[68px]" />
+                </div>
+              }
+            >
+              <LazyHeroSpatialShowcase onOpenProject={onOpenProject} />
+            </Suspense>
           </div>
         </div>
       </div>

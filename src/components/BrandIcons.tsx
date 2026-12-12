@@ -93,12 +93,18 @@ export function BrandIcon({ name, className = 'w-6 h-6' }: BrandIconProps) {
     case 'nextjs':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
-          <circle cx="12" cy="12" r="10" fill="#FFFFFF" />
+          <circle cx="12" cy="12" r="10" className="fill-ink dark:fill-paper" />
           <path
             d="M8.4 16.4V7.6h1.55l5.95 8.85c-.48.35-1.01.64-1.58.85L9.9 10.6v5.8H8.4Z"
-            fill="#0A0A0A"
+            className="fill-paper dark:fill-ink"
           />
-          <rect x="14.3" y="7.6" width="1.5" height="6.1" fill="#0A0A0A" />
+          <rect
+            x="14.3"
+            y="7.6"
+            width="1.5"
+            height="6.1"
+            className="fill-paper dark:fill-ink"
+          />
         </svg>
       );
 
@@ -145,10 +151,15 @@ export function BrandIcon({ name, className = 'w-6 h-6' }: BrandIconProps) {
 
     case 'threejs':
       return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className={`${className} text-ink dark:text-paper`}
+        >
           <path
             d="M4.2 4.2 19.8 8.7 8.7 19.8 4.2 4.2Z"
-            stroke="#FFFFFF"
+            stroke="currentColor"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
@@ -160,7 +171,7 @@ export function BrandIcon({ name, className = 'w-6 h-6' }: BrandIconProps) {
           />
           <path
             d="M8.1 5.3 10.35 13.1 6.45 12M12 6.45 15.9 7.6 14.25 14.25M10.35 13.1 14.25 14.25 8.7 19.8"
-            stroke="#FFFFFF"
+            stroke="currentColor"
             strokeOpacity="0.65"
             strokeWidth="1.15"
             strokeLinejoin="round"

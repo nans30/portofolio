@@ -21,8 +21,20 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ciaran-theme');
+          var isDark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-paper text-ink antialiased selection:bg-ink selection:text-cerulean">
+  <body class="bg-paper text-ink dark:bg-[#0B0D0F] dark:text-paper antialiased selection:bg-ink selection:text-cerulean">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

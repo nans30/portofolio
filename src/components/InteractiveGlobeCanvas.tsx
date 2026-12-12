@@ -816,7 +816,7 @@ export function InteractiveGlobeCanvas() {
   };
 
   return (
-    <div className="flex flex-col border-2 border-ink dark:border-paper/20 bg-paper/95 dark:bg-[#0D1114] overflow-hidden">
+    <div className="flex flex-col rounded-2xl border border-ink/20 dark:border-paper/20 bg-paper dark:bg-[#0D1114] overflow-hidden">
       <div className="px-4 py-2 border-b border-ink/15 dark:border-paper/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ink/80 dark:text-paper/80">
         <span>Global Remote Reach</span>
         <div
@@ -832,10 +832,10 @@ export function InteractiveGlobeCanvas() {
                 type="button"
                 onClick={() => handleFocusHub(hub)}
                 aria-pressed={isActive}
-                className={`min-h-[44px] sm:min-h-[30px] px-2.5 sm:px-2 text-[10px] font-semibold border transition-colors ${
+                className={`min-h-[44px] sm:min-h-[30px] px-2.5 sm:px-2 rounded-lg text-[10px] font-semibold border transition-colors ${
                   isActive
                     ? 'bg-ink text-paper border-ink dark:bg-paper dark:text-ink dark:border-paper'
-                    : 'border-ink/30 dark:border-paper/25 text-ink/80 dark:text-paper/80 hover:border-ink dark:hover:border-paper'
+                    : 'border-ink/25 dark:border-paper/25 text-ink/80 dark:text-paper/80 hover:border-ink dark:hover:border-paper'
                 }`}
               >
                 {hub.shortLabel}

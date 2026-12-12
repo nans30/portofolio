@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { PortfolioProject } from '../data/portfolio';
 
 interface ProjectArtworkProps {
@@ -12,6 +12,7 @@ export function ProjectArtwork({
   className = '',
   fit = 'cover',
 }: ProjectArtworkProps) {
+  const patternId = useId();
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export function ProjectArtwork({
           height={600}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           onError={() => setImgError(true)}
           className={`w-full h-full ${
             fit === 'contain'
@@ -71,7 +73,7 @@ export function ProjectArtwork({
       >
         <defs>
           <pattern
-            id={`grid-${project.id}`}
+            id={patternId}
             width="25"
             height="25"
             patternUnits="userSpaceOnUse"
@@ -85,7 +87,7 @@ export function ProjectArtwork({
             />
           </pattern>
         </defs>
-        <rect width="400" height="300" fill={`url(#grid-${project.id})`} />
+        <rect width="400" height="300" fill={`url(#${patternId})`} />
 
         {spec.motif === 'course' && (
           <g>

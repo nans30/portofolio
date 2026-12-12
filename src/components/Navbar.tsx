@@ -18,13 +18,11 @@ function BrandEmblem() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="w-4.5 h-4.5"
+      className="w-4 h-4"
       fill="none"
       aria-hidden="true"
     >
-      {/* Signature slanted acute accent stroke inspired by á */}
       <path d="M15.1 3.1 L12.3 3.1 L10.1 6.5 L12.5 6.5 Z" fill="currentColor" />
-      {/* Bold Neo-Swiss geometric C */}
       <path
         d="M16.2 10.8 A5.2 5.2 0 1 0 16.2 18.0"
         stroke="currentColor"
@@ -59,13 +57,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       const viewportH = window.innerHeight;
       const docH = document.documentElement.scrollHeight;
 
-      // Clear active pill when near the Hero top
       if (scrollY < 140) {
         setActiveSection('');
         return;
       }
 
-      // Snap to Contact when scrolled to the bottom of the page
       if (scrollY + viewportH >= docH - 64) {
         setActiveSection('contact');
         return;
@@ -102,7 +98,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     };
   }, []);
 
-  // Close mobile menu when resizing into desktop breakpoint
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth >= 768) {
@@ -124,28 +119,31 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-0 pointer-events-auto md:hidden bg-ink/25 dark:bg-black/45"
+          className="fixed inset-0 z-0 pointer-events-auto md:hidden bg-ink/30 dark:bg-black/50"
         />
       )}
 
-      <div className="relative z-10 max-w-[1440px] mx-auto flex items-center justify-between gap-3">
-        {/* Left floating liquid-glass capsule: monogram emblem only */}
-        <a
-          href="#top"
-          aria-label={`${PROFILE.shortName} - Back to top`}
-          title={PROFILE.shortName}
-          className="liquid-glass pointer-events-auto hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper hover:scale-[1.06] active:scale-[0.97] shrink-0"
-        >
-          <span className="relative z-10 w-8 h-8 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
-            <BrandEmblem />
-          </span>
-        </a>
+      <div className="relative z-10 max-w-[920px] mx-auto">
+        {/* Desktop Unified Single-Bar Liquid Glass Navbar */}
+        <div className="liquid-glass pointer-events-auto hidden md:flex items-center justify-between gap-4 rounded-full pl-2 pr-2 py-1.5">
+          {/* Left: Monogram + Brand Wordmark */}
+          <a
+            href="#top"
+            aria-label={`${PROFILE.shortName} - Back to top`}
+            className="relative z-10 inline-flex items-center gap-2.5 pl-0.5 pr-2.5 h-10 rounded-full text-ink dark:text-paper hover:bg-ink/8 dark:hover:bg-paper/10 transition-colors duration-150 shrink-0"
+          >
+            <span className="w-8 h-8 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink flex items-center justify-center shrink-0">
+              <BrandEmblem />
+            </span>
+            <span className="font-display text-sm font-bold tracking-tight whitespace-nowrap">
+              {PROFILE.shortName}
+            </span>
+          </a>
 
-        {/* Center floating liquid-glass capsule: primary navigation links */}
-        <div className="liquid-glass pointer-events-auto hidden md:flex items-center rounded-full px-2 py-1.5">
+          {/* Center: Primary Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="relative z-10 flex items-center gap-1 lg:gap-1.5 text-[13.5px] font-medium text-ink dark:text-paper"
+            className="relative z-10 flex items-center gap-0.5 lg:gap-1 text-[13.5px] font-medium text-ink dark:text-paper"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -157,7 +155,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   className={`whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full transition-colors duration-150 ${
                     isActive
                       ? 'bg-ink text-paper dark:bg-paper dark:text-ink font-semibold'
-                      : 'text-ink/85 dark:text-paper/85 hover:bg-ink/12 hover:text-ink dark:hover:bg-paper/16 dark:hover:text-paper'
+                      : 'text-ink/80 dark:text-paper/80 hover:bg-ink/10 hover:text-ink dark:hover:bg-paper/14 dark:hover:text-paper'
                   }`}
                 >
                   {link.label}
@@ -166,47 +164,45 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             })}
             <span
               aria-hidden="true"
-              className="mx-1 h-4 w-px bg-ink/20 dark:bg-paper/20 shrink-0"
+              className="mx-1 h-4 w-px bg-ink/18 dark:bg-paper/18 shrink-0"
             />
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-ink/85 dark:text-paper/85 hover:bg-ink/12 hover:text-ink dark:hover:bg-paper/16 dark:hover:text-paper transition-colors duration-150"
+              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-ink/80 dark:text-paper/80 hover:bg-ink/10 hover:text-ink dark:hover:bg-paper/14 dark:hover:text-paper transition-colors duration-150"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
             </a>
           </nav>
-        </div>
 
-        {/* Right floating liquid-glass cluster: Get in touch CTA + circular theme toggle */}
-        <div className="pointer-events-auto hidden md:flex items-center gap-2 shrink-0">
-          <a
-            href="#contact"
-            className="liquid-glass liquid-glass-interactive inline-flex items-center rounded-full px-5 h-11 text-[13px] font-semibold tracking-tight text-ink dark:text-paper active:scale-[0.97]"
-          >
-            <span className="relative z-10 whitespace-nowrap">Get in touch</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="liquid-glass liquid-glass-interactive inline-flex items-center justify-center w-11 h-11 rounded-full text-ink dark:text-paper active:scale-[0.97] shrink-0"
-          >
-            <span className="relative z-10 flex items-center justify-center">
+          {/* Right: Theme Toggle + Solid High-Contrast Primary CTA */}
+          <div className="relative z-10 flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/15 dark:border-paper/20 bg-paper/45 dark:bg-paper/[0.08] text-ink dark:text-paper hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper active:scale-[0.96] transition-colors duration-150 shrink-0"
+            >
               {isDark ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
               ) : (
                 <Moon className="w-4 h-4" aria-hidden="true" />
               )}
-            </span>
-          </button>
+            </button>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center h-10 px-4.5 rounded-full bg-ink dark:bg-paper text-paper dark:text-ink text-[13px] font-semibold tracking-tight hover:opacity-85 active:scale-[0.97] transition-all duration-150 whitespace-nowrap shrink-0"
+            >
+              <span>Get in touch</span>
+            </a>
+          </div>
         </div>
 
-        {/* Mobile floating liquid-glass bar */}
+        {/* Mobile Unified Single-Bar Liquid Glass Navbar */}
         <div className="liquid-glass pointer-events-auto md:hidden w-full flex items-center justify-between gap-2 rounded-full pl-1.5 pr-1.5 py-1.5">
           <a
             href="#top"
@@ -250,13 +246,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile floating liquid-glass sheet */}
+      {/* Mobile Navigation Sheet (clean solid surface for high contrast & R-10 compliance) */}
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="liquid-glass liquid-glass-sheet relative z-10 pointer-events-auto md:hidden mt-2.5 rounded-3xl p-4"
+          className="relative z-10 pointer-events-auto md:hidden max-w-[920px] mx-auto mt-2.5 rounded-3xl border border-ink/15 dark:border-paper/20 bg-paper dark:bg-[#11161C] shadow-[0_18px_40px_-12px_rgba(10,10,10,0.28)] dark:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.65)] p-4"
         >
-          <nav aria-label="Mobile navigation" className="relative z-10 flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -265,10 +261,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`font-display text-base font-semibold min-h-[44px] py-2 px-3.5 rounded-2xl flex items-center justify-between transition-colors ${
+                  className={`font-display text-base font-semibold min-h-[44px] py-2 px-3.5 rounded-xl flex items-center justify-between transition-colors ${
                     isActive
                       ? 'bg-ink text-paper dark:bg-paper dark:text-ink'
-                      : 'text-ink dark:text-paper hover:bg-ink/10 dark:hover:bg-paper/12'
+                      : 'text-ink dark:text-paper hover:bg-muted dark:hover:bg-paper/10'
                   }`}
                 >
                   <span>{link.label}</span>

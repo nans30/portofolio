@@ -240,22 +240,6 @@ html.dark .liquid-glass::after {
   }
 }
 
-.liquid-glass-sheet {
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(248, 250, 251, 0.88) 100%
-  );
-}
-
-html.dark .liquid-glass-sheet {
-  background-image: linear-gradient(
-    180deg,
-    rgba(24, 29, 36, 0.92) 0%,
-    rgba(14, 18, 23, 0.9) 100%
-  );
-}
-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .liquid-glass {
     background-image: none;

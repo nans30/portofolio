@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -123,9 +123,9 @@ function createSoftShadowTexture(): THREE.CanvasTexture {
 function createCoverTextureFromImage(
   img: HTMLImageElement,
   targetAspect: number,
-  maxAnisotropy: number
+  maxAnisotropy: number,
+  outW: number
 ): THREE.CanvasTexture {
-  const outW = 1024;
   const outH = Math.round(outW / targetAspect);
   const canvas = document.createElement('canvas');
   canvas.width = outW;
@@ -168,11 +168,16 @@ export function HeroSpatialShowcase({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [webglReady, setWebglReady] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   const activeIndexRef = useRef(0);
+  const pausedRef = useRef(false);
   useEffect(() => {
     activeIndexRef.current = activeIndex;
   }, [activeIndex]);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   const activeProject = SHOWCASE_PROJECTS[activeIndex] ?? SHOWCASE_PROJECTS[0];
 
@@ -213,8 +218,9 @@ export function HeroSpatialShowcase({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     renderer.setClearColor(0x000000, 0);
+    const isNarrow = window.innerWidth < 640;
     renderer.setPixelRatio(
-      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
+      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isNarrow ? 1.5 : 2)
     );
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -366,17 +372,24 @@ export function HeroSpatialShowcase({
       stackRoot.add(cardGroup);
       cardGroups.push(cardGroup);
 
-      // Asynchronously upgrade placeholder with cropped crisp cover artwork
+      // Asynchronously upgrade placeholder with cropped crisp cover artwork and free placeholder GPU memory
       if (project.coverImage) {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.decoding = 'async';
         img.onload = () => {
           if (disposed) return;
-          const realTex = createCoverTextureFromImage(img, artAspect, maxAniso);
+          const texWidth = isNarrow ? 640 : 1024;
+          const realTex = createCoverTextureFromImage(
+            img,
+            artAspect,
+            maxAniso,
+            texWidth
+          );
           textures.push(realTex);
           artMat.map = realTex;
           artMat.needsUpdate = true;
+          fallbackTex.dispose();
         };
         img.src = project.coverImage;
       }
@@ -403,22 +416,37 @@ export function HeroSpatialShowcase({
       renderer.compile(scene, camera);
     }
 
+    let lastW = 0;
+    let lastH = 0;
+    let resizeRafId = 0;
+
     const handleResize = () => {
+      resizeRafId = 0;
+      if (disposed) return;
       const rect = mountEl.getBoundingClientRect();
       const width = Math.max(240, Math.floor(rect.width));
       const height = Math.max(220, Math.floor(rect.height));
+      if (width === lastW && height === lastH) return;
+      lastW = width;
+      lastH = height;
       camera.aspect = width / height;
       camera.position.z = width < 400 ? 9.3 : width < 560 ? 8.3 : 7.6;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     };
+
+    const scheduleResize = () => {
+      if (resizeRafId !== 0) return;
+      resizeRafId = window.requestAnimationFrame(handleResize);
+    };
+
+    let disposed = false;
     handleResize();
 
-    const resizeObserver = new ResizeObserver(handleResize);
+    const resizeObserver = new ResizeObserver(scheduleResize);
     resizeObserver.observe(mountEl);
 
     // Interactive pointer tilt & drag-to-inspect
-    let disposed = false;
     let isVisible = true;
     let isTabHidden = document.hidden;
     let loopRunning = false;
@@ -532,7 +560,8 @@ export function HeroSpatialShowcase({
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!prefersReducedMotion) {
+      const motionPaused = prefersReducedMotion || pausedRef.current;
+      if (!motionPaused) {
         elapsed += dt;
       }
 
@@ -541,7 +570,7 @@ export function HeroSpatialShowcase({
         dragOffsetY = THREE.MathUtils.damp(dragOffsetY, 0, 3.2, dt);
       }
 
-      const idleBreathY = prefersReducedMotion ? 0 : Math.sin(elapsed * 0.9) * 0.05;
+      const idleBreathY = motionPaused ? 0 : Math.sin(elapsed * 0.9) * 0.05;
       const targetRootY = -0.14 + pointerTiltY + dragOffsetY + idleBreathY;
       const targetRootX = 0.07 + pointerTiltX + dragOffsetX;
 
@@ -557,7 +586,7 @@ export function HeroSpatialShowcase({
       for (let i = 0; i < count; i++) {
         const card = cardGroups[i];
         const slot = (i - currentActive + count) % count;
-        const floatY = prefersReducedMotion
+        const floatY = motionPaused
           ? 0
           : Math.sin(elapsed * 1.25 + i * 1.1) * 0.035;
 
@@ -621,6 +650,9 @@ export function HeroSpatialShowcase({
     return () => {
       disposed = true;
       stopLoop();
+      if (resizeRafId !== 0) {
+        window.cancelAnimationFrame(resizeRafId);
+      }
       io.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
       resizeObserver.disconnect();
@@ -650,7 +682,7 @@ export function HeroSpatialShowcase({
             ref={mountRef}
             role="img"
             aria-label={`Interactive 3D showcase featuring ${activeProject.title}. Drag to tilt or click to cycle projects.`}
-            className="w-full h-full cursor-grab active:cursor-grabbing touch-none select-none"
+            className="absolute inset-0 cursor-grab active:cursor-grabbing touch-none select-none"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center p-2">
@@ -666,11 +698,11 @@ export function HeroSpatialShowcase({
         )}
       </div>
 
-      {/* Minimal unboxed Neo-Swiss hairline caption & switcher directly on the Hero canvas */}
-      <div className="pt-3 border-t border-ink/35 dark:border-paper/20 flex flex-wrap items-center justify-between gap-3 text-ink dark:text-paper">
+      {/* Solid rounded architectural caption & switcher dock */}
+      <div className="rounded-2xl border border-ink/20 dark:border-paper/20 bg-paper/95 dark:bg-[#13191F] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-ink dark:text-paper shadow-[0_10px_28px_-14px_rgba(10,10,10,0.22)]">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-ink/80 dark:text-paper/75 tabular-nums">
-            <span className="font-semibold">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-ink/70 dark:text-paper/70 tabular-nums">
+            <span className="font-semibold text-ink dark:text-paper">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(SHOWCASE_PROJECTS.length).padStart(2, '0')}
             </span>
@@ -685,9 +717,23 @@ export function HeroSpatialShowcase({
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
+            onClick={() => setPaused((prev) => !prev)}
+            aria-label={paused ? 'Resume 3D showcase motion' : 'Pause 3D showcase motion'}
+            title={paused ? 'Resume motion' : 'Pause motion'}
+            className="inline-flex items-center justify-center w-11 sm:w-9 min-h-[44px] sm:min-h-[36px] rounded-xl border border-ink/20 dark:border-paper/20 bg-muted/60 dark:bg-paper/[0.06] text-ink dark:text-paper hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors duration-150"
+          >
+            {paused ? (
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={handlePrev}
             aria-label="Previous featured project"
-            className="inline-flex items-center justify-center w-11 sm:w-9 min-h-[44px] sm:min-h-[36px] border border-ink dark:border-paper/30 bg-paper/75 dark:bg-[#141A1F] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors duration-150"
+            className="inline-flex items-center justify-center w-11 sm:w-9 min-h-[44px] sm:min-h-[36px] rounded-xl border border-ink/20 dark:border-paper/20 bg-muted/60 dark:bg-paper/[0.06] text-ink dark:text-paper hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors duration-150"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -696,7 +742,7 @@ export function HeroSpatialShowcase({
             type="button"
             onClick={handleNext}
             aria-label="Next featured project"
-            className="inline-flex items-center justify-center w-11 sm:w-9 min-h-[44px] sm:min-h-[36px] border border-ink dark:border-paper/30 bg-paper/75 dark:bg-[#141A1F] text-ink dark:text-paper hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink transition-colors duration-150"
+            className="inline-flex items-center justify-center w-11 sm:w-9 min-h-[44px] sm:min-h-[36px] rounded-xl border border-ink/20 dark:border-paper/20 bg-muted/60 dark:bg-paper/[0.06] text-ink dark:text-paper hover:bg-ink hover:text-paper hover:border-ink dark:hover:bg-paper dark:hover:text-ink dark:hover:border-paper transition-colors duration-150"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -704,7 +750,7 @@ export function HeroSpatialShowcase({
           <button
             type="button"
             onClick={(e) => onOpenProject(activeProject, e.currentTarget)}
-            className="inline-flex items-center justify-center px-3.5 min-h-[44px] sm:min-h-[36px] text-xs font-mono font-semibold border border-ink dark:border-paper bg-ink dark:bg-paper text-paper dark:text-ink hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors duration-150 whitespace-nowrap"
+            className="inline-flex items-center justify-center px-4 min-h-[44px] sm:min-h-[36px] rounded-xl text-xs font-mono font-semibold border border-ink dark:border-paper bg-ink dark:bg-paper text-paper dark:text-ink hover:bg-paper hover:text-ink dark:hover:bg-paper/85 transition-colors duration-150 whitespace-nowrap"
           >
             Inspect
           </button>

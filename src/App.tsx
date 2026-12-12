@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { BackToTopButton } from './components/BackToTopButton';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { ProjectModal } from './components/ProjectModal';
 import { StackSection } from './components/StackSection';
 import { WorksSection } from './components/WorksSection';
 import {
@@ -12,6 +12,12 @@ import {
   ProjectCategory,
   PROJECTS,
 } from './data/portfolio';
+
+const LazyProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((mod) => ({
+    default: mod.ProjectModal,
+  }))
+);
 
 const PAGE_SIZE = 4;
 const THEME_STORAGE_KEY = 'ciaran-theme';
@@ -144,14 +150,20 @@ export default function App() {
 
       <Footer />
 
-      <ProjectModal
-        project={activeProject}
-        currentIndex={selectedIndex}
-        totalFiltered={filteredProjects.length}
-        onClose={handleCloseModal}
-        onPrevious={handlePrevious}
-        onNext={handleNext}
-      />
+      <BackToTopButton />
+
+      {activeProject && (
+        <Suspense fallback={null}>
+          <LazyProjectModal
+            project={activeProject}
+            currentIndex={selectedIndex}
+            totalFiltered={filteredProjects.length}
+            onClose={handleCloseModal}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
