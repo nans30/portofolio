@@ -10,6 +10,7 @@ const coverTrackshUiux = '/images/cover-tracksh-uiux.jpg';
 const coverNotesStudio = '/images/cover-notes-studio.jpg';
 const coverTeacherAttendance = '/images/cover-teacher-attendance.jpg';
 const coverFoodExplorer = '/images/cover-food-explorer.jpg';
+const coverCaireCoffee = '/images/cover-caire-coffee.jpg';
 
 export type ProjectCategory =
   | 'all'
@@ -207,8 +208,37 @@ export const PROJECTS: PortfolioProject[] = [
     coverImage: '/images/cover-jlpt-design.jpg',
   },
   {
-    id: 'pos-3d',
+    id: 'caire-coffee-uiux',
     index: '03',
+    title: 'Cairé Coffee UI/UX',
+    subtitle: 'Desktop & Mobile Specialty Cold Brew Storefront',
+    category: 'ui-ux',
+    categoryLabel: 'UI/UX Design',
+    year: '2026',
+    updatedAt: '2026',
+    sourceLabel: 'Figma · Responsive UI/UX Design',
+    tagline:
+      'Responsive 1440px desktop and 390px mobile specialty cold-brew storefront designed in Figma with interactive flavor switching, drink specs, quick ordering, and a 3D customization entry point.',
+    overview:
+      'Cairé Coffee is a specialty cold-brew storefront concept designed across 1440px desktop and 390px mobile viewports in Figma. Built around a warm cream and deep burgundy visual system, it pairs bold display typography with an interactive flavor selector (Mocha Frapp, Caramel Latte, Vanilla Bean, Hazelnut Brew), a structured beverage specification card, Quick Order triggers, and a Customize in 3D Studio handoff flow.',
+    role: 'UI/UX Designer',
+    highlights: [
+      'Dual-viewport responsive system crafted for 1440px desktop and 390px mobile storefronts.',
+      'Interactive flavor selector covering Mocha Frapp, Caramel Latte, Vanilla Bean, and Hazelnut Brew.',
+      'Floating beverage specification card detailing roast blend, milk, cream, finish, and energy (370 cal).',
+      'Streamlined Quick Order CTA, keyboard search shortcut (/), and Customize in 3D Studio flow.',
+    ],
+    stack: ['Figma', 'Responsive UI', 'Design System', 'Desktop & Mobile', 'E-Commerce UX'],
+    liveUrl:
+      'https://www.figma.com/design/TrIfffxnKQGxMCFa2KoGQW/Cair%C3%A9-Coffee-%E2%80%94-front---Cover?node-id=0-1&t=gjEbesUmdrqH7z0V-1',
+    liveLabel: 'Inspect in Figma',
+    impactNote: '1440px Desktop · 390px Mobile',
+    featured: true,
+    coverImage: coverCaireCoffee,
+  },
+  {
+    id: 'pos-3d',
+    index: '04',
     title: 'POS Spatial Interface',
     subtitle: 'Interactive Point of Sale',
     category: 'frontend-3d',
@@ -236,7 +266,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'teacher-attendance',
-    index: '04',
+    index: '05',
     title: 'Teacher Attendance System',
     subtitle: 'Live-Capture Check-In Kiosk & Laravel 12 Attendance Platform',
     category: 'full-stack',
@@ -264,7 +294,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'react-webcourse',
-    index: '05',
+    index: '06',
     title: 'React Web Course Platform',
     subtitle: 'Online Course Storefront',
     category: 'frontend-3d',
@@ -298,7 +328,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'ui-ux-competition',
-    index: '06',
+    index: '07',
     title: 'Tracksh UI/UX',
     subtitle: 'Smart Waste Locator & Recycling App Prototype',
     category: 'ui-ux',
@@ -331,7 +361,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'api-food',
-    index: '07',
+    index: '08',
     title: 'Food Explorer REST App',
     subtitle: 'Ingredient-Based Meal & Recipe Discovery App',
     category: 'frontend-3d',
@@ -365,7 +395,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'rural-socioeconomic-data',
-    index: '08',
+    index: '09',
     title: 'Rural & Community Socioeconomic Data System',
     subtitle: 'Village & Community Socioeconomic Data Collection Platform',
     category: 'production',
@@ -392,7 +422,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'apparel-store-pos',
-    index: '09',
+    index: '10',
     title: 'Apparel Store & Order Management',
     subtitle: 'Clothing Store Operations, Ordering & Reporting System',
     category: 'production',
@@ -419,7 +449,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'hospital-simrs-core',
-    index: '10',
+    index: '11',
     title: 'Hospital SIMRS Core',
     subtitle: 'Hospital Information System & Electronic Medical Records',
     category: 'production',
@@ -446,7 +476,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'manga-api',
-    index: '11',
+    index: '12',
     title: 'Ciaran Manga Reader',
     subtitle: 'Full-Stack Catalog & API Proxy',
     category: 'full-stack',
@@ -472,7 +502,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'e-wallet-platform',
-    index: '12',
+    index: '13',
     title: 'Real-Time E-Wallet System',
     subtitle: 'React Client & Laravel Backend',
     category: 'full-stack',
@@ -500,7 +530,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: '3d-game-react',
-    index: '13',
+    index: '14',
     title: '3D Physics Sandbox',
     subtitle: 'Browser WebGL Game Prototype',
     category: 'frontend-3d',
@@ -526,7 +556,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'notes-studio',
-    index: '14',
+    index: '15',
     title: 'Notes Studio',
     subtitle: 'Rich-Text, Voice Memo & Biometric Flutter Notes App',
     category: 'mobile-backend',
@@ -559,7 +589,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'muslim-app',
-    index: '15',
+    index: '16',
     title: 'Muslim Companion App',
     subtitle: 'Cross-Platform Flutter Utility',
     category: 'mobile-backend',
@@ -590,7 +620,7 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'php-restaurant-dashboard',
-    index: '16',
+    index: '17',
     title: 'Restaurant Admin Dashboard',
     subtitle: '4-Table Relational PHP System',
     category: 'mobile-backend',
